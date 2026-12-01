@@ -33,6 +33,7 @@ for _base in list(_FAMILY): _FAMILY[_base] = set(_FAMILY[_base]) | {_base}
 
 NOTES_VERSION = "notes-1"
 EVENT_KINDS = ("added", "replaced", "ended", "corrected", "same_person", "refused", "flagged")
+THING_KINDS = ("place", "organisation", "group", "thing")   # step 17: a link's end that is not a person
 FLAG_KINDS = ("stale", "detail", "same_person", "other")   # step 16: a background review may only add and flag (as Hermes)
 _FIRST = re.compile(r"(?i)\b(?:i|me|my|mine|myself|i'm|i've|i'd|i'll|i’m|i’ve|i’d|i’ll|we|our|us)\b")
 _TITLES = {"mr", "mrs", "ms", "miss", "dr", "prof", "sir", "madam"}
@@ -40,6 +41,9 @@ _NAMED = re.compile(r"^\s*(?:[Ii]s\s+)?[Nn]amed\s+([A-Z][\w'’-]*(?:\s+[A-Z][\w
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS people (name TEXT PRIMARY KEY, first_line TEXT);
+CREATE TABLE IF NOT EXISTS things (name TEXT PRIMARY KEY, kind TEXT NOT NULL, first_line TEXT);
+CREATE TABLE IF NOT EXISTS links (id TEXT PRIMARY KEY, src TEXT NOT NULL, relation TEXT NOT NULL, dst TEXT NOT NULL, line TEXT NOT NULL,
+                                  quote TEXT NOT NULL, said_on TEXT, n INTEGER NOT NULL, note TEXT);
 CREATE TABLE IF NOT EXISTS notes (id TEXT PRIMARY KEY, person TEXT NOT NULL, text TEXT NOT NULL, line TEXT NOT NULL,
                                   quote TEXT NOT NULL, said_on TEXT, n INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS note_events (n INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL, note TEXT, other TEXT,
@@ -84,6 +88,10 @@ class Notes:
         self.db.executescript(SCHEMA + """
 CREATE TRIGGER IF NOT EXISTS people_never_changed BEFORE UPDATE ON people BEGIN SELECT RAISE(ABORT, 'people are never changed'); END;
 CREATE TRIGGER IF NOT EXISTS people_never_removed BEFORE DELETE ON people BEGIN SELECT RAISE(ABORT, 'people are never removed'); END;
+CREATE TRIGGER IF NOT EXISTS things_never_changed BEFORE UPDATE ON things BEGIN SELECT RAISE(ABORT, 'things are never changed'); END;
+CREATE TRIGGER IF NOT EXISTS things_never_removed BEFORE DELETE ON things BEGIN SELECT RAISE(ABORT, 'things are never removed'); END;
+CREATE TRIGGER IF NOT EXISTS links_never_changed BEFORE UPDATE ON links BEGIN SELECT RAISE(ABORT, 'links are never changed'); END;
+CREATE TRIGGER IF NOT EXISTS links_never_removed BEFORE DELETE ON links BEGIN SELECT RAISE(ABORT, 'links are never removed'); END;
 """)
         self.speakers = tuple(speakers)
         self.lines: dict[str, Line] = {}
@@ -300,25 +308,35 @@ CREATE TRIGGER IF NOT EXISTS people_never_removed BEFORE DELETE ON people BEGIN 
         if same: raise Refused("already noted")
         return self._new_note(person, text, line, quote, decided_by, why)
 
+    def _a_note(self, note_id):
+        if not self.db.execute("SELECT 1 FROM notes WHERE id=?", (note_id,)).fetchone(): raise Refused("no such note")
+
     def replace(self, chat, view, note_id, text, line, quote, name_line=None, decided_by="model", why=""):
+        self._a_note(note_id)
         self._citable(line, chat); self._quoted(line, quote); self._open_in_view(note_id, view)
         person = self.db.execute("SELECT person FROM notes WHERE id=?", (note_id,)).fetchone()[0]
         self._person_ok(person, line, name_line)
         if norm(text) == norm(self.db.execute("SELECT text FROM notes WHERE id=?", (note_id,)).fetchone()[0]): raise Refused("no change")
         new = self._new_note(person, text, line, quote, decided_by, why)
         self.event("replaced", decided_by, note=note_id, other=new, line=line, quote=quote, why=why)
+        self._close_paired(note_id, line, quote, f"its note {note_id} was replaced by {new}")
         return new
 
     def end(self, chat, view, note_id, line, quote, decided_by="model", why=""):
         self._citable(line, chat); self._quoted(line, quote); self._open_in_view(note_id, view)
-        return self.event("ended", decided_by, note=note_id, line=line, quote=quote, why=why)
+        if note_id.startswith("L"): raise Refused("a link ends with its note")
+        got = self.event("ended", decided_by, note=note_id, line=line, quote=quote, why=why)
+        self._close_paired(note_id, line, quote, f"its note {note_id} was ended")
+        return got
 
     def correct(self, chat, view, note_id, text, line, quote, name_line=None, decided_by="model", why=""):
+        self._a_note(note_id)
         self._citable(line, chat); self._quoted(line, quote); self._open_in_view(note_id, view)
         person = self.db.execute("SELECT person FROM notes WHERE id=?", (note_id,)).fetchone()[0]
         if (text or "").strip(): self._person_ok(person, line, name_line)   # a new value must be about the same person
         new = self._new_note(person, text, line, quote, decided_by, why) if (text or "").strip() else None
         self.event("corrected", decided_by, note=note_id, other=new, line=line, quote=quote, why=why)
+        self._close_paired(note_id, line, quote, f"its note {note_id} was corrected")
         return new
 
     def same_person(self, chat, a, b, line, decided_by="model", why=""):
@@ -343,7 +361,9 @@ CREATE TRIGGER IF NOT EXISTS people_never_removed BEFORE DELETE ON people BEGIN 
             a, b = self.standard(a or ""), self.standard(b or "")
             if a not in self.people() or b not in self.people() or a == b: raise Refused("both must be known people")
             return self.event("flagged", decided_by, note=a, other=b, line=line, why=f"{kind}: {why}")
-        if not note_id or not self.db.execute("SELECT 1 FROM notes WHERE id=?", (note_id,)).fetchone(): raise Refused("no such note")
+        is_link = bool(note_id) and note_id.startswith("L") and self.db.execute("SELECT 1 FROM links WHERE id=?", (note_id,)).fetchone()
+        if is_link and kind not in ("stale", "other"): raise Refused("a link may be flagged only as stale or other")
+        if not note_id or not (is_link or self.db.execute("SELECT 1 FROM notes WHERE id=?", (note_id,)).fetchone()): raise Refused("no such note")
         if self.state(note_id)["state"] != "open": raise Refused("the note is not open")
         return self.event("flagged", decided_by, note=note_id, line=line, why=f"{kind}: {why}")
 
@@ -357,13 +377,150 @@ CREATE TRIGGER IF NOT EXISTS people_never_removed BEFORE DELETE ON people BEGIN 
             elif self.state(e["note"])["state"] == "open": out.append(e)
         return out
 
+    # ---- step 17 (his choice 1 Dec 23:20): typed links between people, places, companies and groups, append-only and dated
+    def things(self) -> dict:
+        return {n: k for n, k in self.db.execute("SELECT name, kind FROM things ORDER BY rowid")}
+
+    def _own_words(self, name):
+        return [x for x in _words(name) if x != "the"]
+
+    def _thing_named(self, name, line_id) -> bool:
+        """A new place, company or group is named by all its own words in the cited line; or (step 18) by at least one of its
+        words in the cited line, its turn or the turn before, with every one of its words somewhere in the same chat ("the
+        garden committee" after "Cedar Lane Community Garden"; "the" ignored). A known one also by any of its own words in the
+        cited line's turn or the turn before, if those words fit no other known thing."""
+        w = self._own_words(name)
+        if not w: return False
+        line = self.lines[line_id]
+        if _has_words(line.text or "", w): return True
+        window = [l for l in self.order[:self.order.index(line_id) + 1] if self._name_line_ok(line_id, l) or l == line_id]
+        chat = [l for l in self.order if self.chat_of(l) == self.chat_of(line_id)]
+        if (name not in self.things() and any(_has_words(self.lines[l].text or "", [x]) for l in window for x in w)
+                and all(any(_has_words(self.lines[l].text or "", [x]) for l in chat) for x in w)): return True
+        if name not in self.things(): return False
+        others = [self._own_words(t) for t in self.things() if t != name]
+        for word in w:
+            if any(word in o for o in others): continue
+            if any(_has_words(self.lines[l].text or "", [word]) for l in window): return True
+        return False
+
+    def resolve(self, name, kind=None):
+        """(name, kind) for a link end: a known person (a relative's given name gives the relative), a known thing (matched by
+        norm), or a new one whose kind must be person or a THING_KIND."""
+        name = self.standard(name)
+        kind = (kind or "").strip().lower() or None
+        if name in self.people(): return name, "person"
+        for t, k in self.things().items():
+            if norm(t) == norm(name): return t, k
+        rel = [p for p in self.people() if self._relation(p) and any(norm(g) == norm(name) for g in self.given_names(p))]
+        if len(rel) == 1: return rel[0], "person"
+        if kind not in ("person",) + THING_KINDS: raise Refused(f"unknown kind {kind!r} for {name!r}")
+        return name, kind
+
+    def _end_ok(self, name, kind, line_id):
+        """One end of a link: a person by the person check (name, I, family word, or the nearest naming line just before);
+        a thing by its own words (see _thing_named)."""
+        if not (name or "").strip(): raise Refused("a link needs both ends")
+        if kind in THING_KINDS:
+            if not self._thing_named(name, line_id): raise Refused(f"{name!r} is not named in the line")
+            return
+        self._person_ok(name, line_id, None)
+
+    def _ensure(self, name, kind, line_id):
+        if name in self.people() or name in self.things(): return
+        if kind in THING_KINDS: self.db.execute("INSERT INTO things(name, kind, first_line) VALUES (?,?,?)", (name, kind, line_id))
+        else: self.db.execute("INSERT INTO people(name, first_line) VALUES (?,?)", (name, line_id))
+
+    def _new_link(self, src, relation, dst, line_id, quote, decided_by, why, note=None):
+        n = (self.db.execute("SELECT COALESCE(MAX(n), 0) FROM links").fetchone()[0] or 0) + 1
+        lid = f"L{n}"
+        self.db.execute("INSERT INTO links(id, src, relation, dst, line, quote, said_on, n, note) VALUES (?,?,?,?,?,?,?,?,?)",
+                        (lid, src, relation.strip(), dst, line_id, quote, self.lines[line_id].said_on, n, note))
+        self.event("added", decided_by, note=lid, line=line_id, quote=quote, why=why)
+        return lid
+
+    def paired_link(self, note_id):
+        """The open link that rode on this note, if any (step 18)."""
+        for (lid,) in self.db.execute("SELECT id FROM links WHERE note=? ORDER BY n", (note_id,)).fetchall():
+            if self.state(lid)["state"] == "open": return lid
+        return None
+
+    def _close_paired(self, note_id, line, quote, why):
+        """Step 18: when a note is replaced, ended or corrected, code ends the link that rode on it (dated, with the same line).
+        A new link given with the new note is added afresh and pairs with the new note."""
+        lid = self.paired_link(note_id)
+        if lid: self.event("ended", "code", note=lid, line=line, quote=quote, why=why)
+        return lid
+
+    def _to_in_note(self, to, dst, text):
+        """The link's other end is in its note: all its own words, or for a relative its family word or a given name."""
+        has = lambda ws: bool(ws) and all(_has_words(text, [x]) for x in ws)
+        if has(self._own_words(to)) or has(self._own_words(dst)): return True
+        rel = self._relation(dst)
+        if rel and any(_has_words(text, [f]) for f in _FAMILY[rel[1]]): return True
+        return any(has(_words(g)) for g in self.given_names(dst))
+
+    def add_link(self, chat, src, relation, dst, line, quote, src_kind=None, dst_kind=None, decided_by="model", why="", note=None):
+        if not (relation or "").strip(): raise Refused("a link needs a relation")
+        if not (src or "").strip() or not (dst or "").strip(): raise Refused("a link needs both ends")
+        given = dst
+        src, src_kind = self.resolve(src, src_kind or "person")
+        dst, dst_kind = self.resolve(dst, dst_kind)
+        if note:
+            row = self.db.execute("SELECT person, text FROM notes WHERE id=?", (note,)).fetchone()
+            if not row or self.state(note)["state"] != "open": raise Refused("the link's note is not open")
+            if row[0] != src: raise Refused("a link starts at its note's person")
+            if not self._to_in_note(given, dst, row[1]): raise Refused("the link's other end is not in its note")
+            old = [e for e in self.events() if e["kind"] in ("replaced", "corrected") and e["other"] == note]
+            closed = [e for e in self.events() if old and e["kind"] == "ended" and e["decided_by"] == "code" and
+                      self.db.execute("SELECT note FROM links WHERE id=?", (e["note"],)).fetchone() == (old[0]["note"],)]
+            if closed: why = (why + " " if why else "") + f"(follows {closed[-1]['note']}, closed when {old[0]['note']} changed)"
+        if src == dst: raise Refused("a link joins two different things")
+        self._citable(line, chat); self._quoted(line, quote)
+        self._end_ok(src, src_kind, line); self._end_ok(dst, dst_kind, line)
+        if any(norm(l["relation"]) == norm(relation) and {l["src"], l["dst"]} == {src, dst} for l in self.open_links()): raise Refused("already linked")
+        self._ensure(src, src_kind, line); self._ensure(dst, dst_kind, line)
+        return self._new_link(src, relation, dst, line, quote, decided_by, why, note=note)
+
+    def replace_link(self, chat, view, link_id, relation, dst, line, quote, dst_kind=None, decided_by="model", why=""):
+        self._citable(line, chat); self._quoted(line, quote); self._open_in_view(link_id, view)
+        row = self.db.execute("SELECT src, relation, dst FROM links WHERE id=?", (link_id,)).fetchone()
+        if not row: raise Refused("no such link")
+        src = row[0]; relation = (relation or row[1]).strip()
+        dst, dst_kind = self.resolve(dst or row[2], dst_kind)
+        if norm(relation) == norm(row[1]) and dst == row[2]: raise Refused("no change")
+        if any(norm(l["relation"]) == norm(relation) and {l["src"], l["dst"]} == {src, dst} for l in self.open_links()): raise Refused("already linked")
+        self._end_ok(src, "person" if src in self.people() else self.things().get(src), line); self._end_ok(dst, dst_kind, line)
+        self._ensure(dst, dst_kind, line)
+        new = self._new_link(src, relation, dst, line, quote, decided_by, why)
+        self.event("replaced", decided_by, note=link_id, other=new, line=line, quote=quote, why=why)
+        return new
+
+    def open_links(self) -> list[dict]:
+        rows = self.db.execute("SELECT id, src, relation, dst, line, quote, said_on FROM links ORDER BY n").fetchall()
+        out = [dict(zip(("id", "src", "relation", "dst", "line", "quote", "said_on"), r)) for r in rows]
+        return [d for d in out if self.state(d["id"])["state"] == "open"]
+
+    def link_history(self) -> list[dict]:
+        rows = self.db.execute("SELECT id, src, relation, dst, line, quote, said_on, note FROM links ORDER BY n").fetchall()
+        return [dict(zip(("id", "src", "relation", "dst", "line", "quote", "said_on", "note"), r), state=self.state(r[0])) for r in rows]
+
+    def graph(self) -> dict:
+        """Nodes (people and things) and the open links between them; a relative is linked to the speaker through their name."""
+        nodes = [dict(name=p, kind="person") for p in self.people()] + [dict(name=n, kind=k) for n, k in self.things().items()]
+        edges = [dict(id=l["id"], src=l["src"], relation=l["relation"], dst=l["dst"], line=l["line"], since=l["said_on"]) for l in self.open_links()]
+        for p in self.people():
+            rel = self._relation(p)
+            if rel: edges.append(dict(id=None, src=p, relation=f"{rel[1]} of", dst=rel[0], line=None, since=None))
+        return dict(nodes=nodes, edges=edges)
+
     def refused(self, line, action, reason):
         return self.event("refused", "code", line=line if line in self.lines else None, why=f"{action}: {reason}")
 
     def check_record(self) -> list[str]:
         """Every note and every change points to a line; nothing has gone."""
         problems = []
-        for r in self.db.execute("SELECT id, line FROM notes"):
+        for r in list(self.db.execute("SELECT id, line FROM notes")) + list(self.db.execute("SELECT id, line FROM links")):
             if r[1] not in self.lines: problems.append(f"note {r[0]} has no line")
         for e in self.events():
             if e["kind"] in ("added", "replaced", "ended", "corrected", "same_person") and e["line"] not in self.lines:

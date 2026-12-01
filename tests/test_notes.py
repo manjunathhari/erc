@@ -207,3 +207,113 @@ def test_one_parser_takes_the_final_answer():
     assert ns["parse"]('{"add": []} Correction, final: {"add": [{"person": "A"}]}') == {"add": [{"person": "A"}]}
     assert ns["parse"]('nothing to do: {}') == {}
     assert ns["parse"]('{"weird": 1}') is None
+
+
+def test_step17_links_are_checked_dated_and_never_deleted():
+    m = mem([("D1:1.1", "D1:1", "Maya", "Kavita is my manager at Northwind Traders."),
+             ("D1:1.2", "D1:1", "Maya", "My brother lives in Nagpur."),
+             ("D1:1.3", "D1:1", "Maya", "The weather is good."),
+             ("D2:1.1", "D2:1", "Maya", "My brother moved to Pune."),
+             ("D2:1.2", "D2:1", "Rohan", "Does Kavita still work there?")])
+    a = m.add_link("D1", "Maya", "reports to", "Kavita", "D1:1.1", "Kavita is my manager", dst_kind="person")
+    m.add_link("D1", "Maya", "works at", "Northwind Traders", "D1:1.1", "at Northwind Traders", dst_kind="organisation")
+    b = m.add_link("D1", "Maya's brother", "lives in", "Nagpur", "D1:1.2", "lives in Nagpur", dst_kind="place")
+    with pytest.raises(EN.Refused, match="not named"): m.add_link("D1", "Maya", "works at", "Acme", "D1:1.3", "weather is good", dst_kind="organisation")
+    with pytest.raises(EN.Refused, match="already"): m.add_link("D1", "Maya", "reports to", "Kavita", "D1:1.1", "my manager", dst_kind="person")
+    with pytest.raises(EN.Refused, match="question"): m.add_link("D2", "Kavita", "works at", "Northwind Traders", "D2:1.2", "Kavita still work", dst_kind="organisation")
+    assert m.things() == {"Northwind Traders": "organisation", "Nagpur": "place"} and "Kavita" in m.people()
+    view = {d["id"] for d in m.open_links()}
+    c = m.replace_link("D2", view, b, "lives in", "Pune", "D2:1.1", "moved to Pune", dst_kind="place")
+    assert [l["dst"] for l in m.open_links() if l["src"] == "Maya's brother"] == ["Pune"] and m.state(b)["state"] == "replaced"
+    g = m.graph()
+    assert {"src": "Maya's brother", "relation": "brother of", "dst": "Maya"}.items() <= next(e for e in g["edges"] if e["id"] is None).items()
+    with pytest.raises(Exception): m.db.execute("DELETE FROM links")
+    with pytest.raises(Exception): m.db.execute("UPDATE things SET kind='x'")
+    assert len(m.link_history()) == 4 and m.check_record() == []
+
+
+def test_step17_review_fixes_for_links():
+    m = mem([("D1:1.1", "D1:1", "Maya", "I work at Northstar Foods."),
+             ("D1:1.2", "D1:1", "Maya", "My brother Ravi works for RouteBridge."),
+             ("D1:1.3", "D1:1", "Maya", "I joined Cedar Lane Community Garden."),
+             ("D2:1.1", "D2:1", "Rohan", "How is the garden?"),
+             ("D2:2.1", "D2:2", "Maya", "The garden is thriving and I still coordinate volunteers there."),
+             ("D2:2.2", "D2:2", "Maya", "Ravi now lives in Wakad.")])
+    with pytest.raises(EN.Refused, match="unknown kind"): m.add_link("D1", "Maya", "works at", "Northstar Foods", "D1:1.1", "Northstar Foods", dst_kind="company")
+    with pytest.raises(EN.Refused, match="unknown kind"): m.add_link("D1", "Maya", "works at", "Northstar Foods", "D1:1.1", "Northstar Foods")
+    m.add_link("D1", "Maya", "works at", "Northstar Foods", "D1:1.1", "Northstar Foods", dst_kind="organisation")
+    with pytest.raises(EN.Refused, match="not named"): m.add_link("D1", "Maya", "works at", "Northstar Widgets", "D1:1.1", "Northstar Foods", dst_kind="organisation")
+    m.add("D1", "Maya's brother", "Named Ravi", "D1:1.2", "My brother Ravi")
+    m.add_link("D1", "Ravi", "works at", "RouteBridge", "D1:1.2", "works for RouteBridge", dst_kind="organisation")
+    assert "Ravi" not in m.people() and m.open_links()[-1]["src"] == "Maya's brother"            # the given name is the relative
+    m.add_link("D1", "Maya", "member of", "Cedar Lane Community Garden", "D1:1.3", "Cedar Lane Community Garden", dst_kind="group")
+    m.add_link("D2", "Maya", "coordinates volunteers at", "cedar lane community garden", "D2:2.1", "coordinate volunteers", dst_kind="group")
+    assert list(m.things()) == ["Northstar Foods", "RouteBridge", "Cedar Lane Community Garden"]   # "the garden" is the known one
+    with pytest.raises(EN.Refused, match="no such note"): m.replace("D2", {"L1"}, "L1", "x", "D2:2.1", "garden")
+    m.add_link("D2", "Ravi", "lives in", "Wakad", "D2:2.2", "lives in Wakad", dst_kind="place")
+    m.flag("stale", "maybe", note_id="L1")
+    with pytest.raises(EN.Refused): m.flag("detail", "x", note_id="L2")
+
+
+def test_step18_a_thing_named_once_in_the_chat_and_links_ride_on_notes(tmp_path):
+    m = mem([("D1:1.1", "D1:1", "Maya", "I am now on the garden committee."),
+             ("D1:1.2", "D1:1", "Maya", "It is Cedar Lane Community Garden."),
+             ("D2:1.1", "D2:1", "Maya", "The committee meets often.")])
+    m.add_link("D1", "Maya", "is on the committee of", "Cedar Lane Community Garden", "D1:1.1", "on the garden committee", dst_kind="group")
+    with pytest.raises(EN.Refused): m.add_link("D2", "Maya", "chairs", "Hill Road Club", "D2:1.1", "committee meets", dst_kind="group")
+    # the harness: a link given alone is refused; a link on a note is added with the note's line and quote
+    repo = os.environ.get("REPO", ROOT); conv = os.path.join(ROOT, "tests", "notes_data", "conversation_leah.json")
+    import shutil
+    shutil.copy(os.path.join(KIT, "writer_notes.py"), tmp_path / "writer_notes.py"); shutil.copy(os.path.join(ROOT, "engram_notes.py"), tmp_path / "engram_notes.py")
+    r1 = json.dumps({"add": [{"person": "Leah", "note": "Reports to Sanjay", "link": {"relation": "reports to", "to": "Sanjay", "to_kind": "person"},
+                              "line": "D1:21.3", "quote": "my manager Sanjay"}],
+                     "link": [{"from": "Leah", "relation": "works at", "to": "Northstar Foods", "to_kind": "organisation", "line": "D1:21.1", "quote": "Northstar Foods"}]})
+    json.dump([r1] + [json.dumps({})] * 12, open(tmp_path / "queue.json", "w"))
+    (tmp_path / "anthropic.py").write_text(
+        "import json, os, types\nQ = os.path.join(os.path.dirname(__file__), 'queue.json')\n"
+        "class Anthropic:\n    def __init__(self, **k): self.messages = self\n"
+        "    def create(self, **k):\n        q = json.load(open(Q)); t = q.pop(0); json.dump(q, open(Q, 'w'))\n"
+        "        return types.SimpleNamespace(content=[types.SimpleNamespace(type='text', text=t)], stop_reason='end_turn',\n"
+        "                                     usage=types.SimpleNamespace(input_tokens=100, output_tokens=10))\n")
+    r = subprocess.run([sys.executable, "-E", "-P", str(tmp_path / "writer_notes.py"), repo, conv, str(tmp_path / "o.json")], capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr[-1500:]
+    d = json.load(open(tmp_path / "o.json"))
+    assert d["current"]["Leah"] == ["Reports to Sanjay"]
+    assert [(l["src"], l["relation"], l["dst"], l["line"]) for l in d["links"]] == [("Leah", "reports to", "Sanjay", "D1:21.3")]
+    assert any(x["action"] == "link" and not x["applied"] and "only with its note" in x["result"] for x in d["decisions"])
+
+
+def test_step18_review_fixes():
+    m = mem([("D1:1.1", "D1:1", "Maya", "I work at Brook Mills."),
+             ("D1:1.2", "D1:1", "Maya", "Weekends I help at the Fen Road Allotment."),
+             ("D1:2.1", "D1:2", "Maya", "My boss is Priya Shah."),
+             ("D1:3.1", "D1:3", "Maya", "Priya Shah is kind."),
+             ("D2:1.1", "D2:1", "Maya", "I moved to Hallow Street."),
+             ("D2:1.2", "D2:1", "Maya", "I left Brook Mills and joined Larch Works.")])
+    # a thing named elsewhere in the chat but with none of its words in the cited line or its window is refused
+    with pytest.raises(EN.Refused): m.add_link("D1", "Maya", "works at", "Fen Road Allotment", "D1:3.1", "Priya Shah", dst_kind="place")
+    # a link rides on its note: its other end must be in the note, and it starts at the note's person
+    n1 = m.add("D1", "Maya", "Works at Brook Mills", "D1:1.1", "Brook Mills")
+    with pytest.raises(EN.Refused): m.add_link("D1", "Maya", "works at", "Larch Works", "D1:1.1", "Brook Mills", dst_kind="organisation", note=n1)
+    l1 = m.add_link("D1", "Maya", "works at", "Brook Mills", "D1:1.1", "Brook Mills", dst_kind="organisation", note=n1)
+    assert m.paired_link(n1) == l1
+    # replacing the note closes its link (by code, dated); a new link pairs with the new note
+    view = {d["id"] for d in m.open_notes()} | {d["id"] for d in m.open_links()}
+    n2 = m.replace("D2", view, n1, "Works at Larch Works", "D2:1.2", "joined Larch Works")
+    assert m.state(l1)["state"] == "ended" and m.paired_link(n1) is None
+    l2 = m.add_link("D2", "Maya", "works at", "Larch Works", "D2:1.2", "joined Larch Works", dst_kind="organisation", note=n2)
+    assert [l["id"] for l in m.open_links()] == [l2] and m.paired_link(n2) == l2
+    assert [h["state"]["state"] for h in m.link_history()] == ["ended", "open"]
+    # a link cannot be ended on its own
+    with pytest.raises(EN.Refused): m.end("D2", view | {l2}, l2, "D2:1.2", "left Brook Mills")
+    assert not m.check_record()
+
+
+def test_step18_a_new_link_says_which_link_it_follows():
+    m = mem([("D1:1.1", "D1:1", "Maya", "I work at Brook Mills."), ("D2:1.1", "D2:1", "Maya", "I left Brook Mills and joined Larch Works.")])
+    n1 = m.add("D1", "Maya", "Works at Brook Mills", "D1:1.1", "Brook Mills")
+    l1 = m.add_link("D1", "Maya", "works at", "Brook Mills", "D1:1.1", "Brook Mills", dst_kind="organisation", note=n1)
+    view = {d["id"] for d in m.open_notes()} | {d["id"] for d in m.open_links()}
+    n2 = m.replace("D2", view, n1, "Works at Larch Works", "D2:1.1", "joined Larch Works")
+    l2 = m.add_link("D2", "Maya", "works at", "Larch Works", "D2:1.1", "joined Larch Works", dst_kind="organisation", note=n2)
+    assert any(e["note"] == l2 and e["kind"] == "added" and f"follows {l1}" in e["why"] for e in m.events())

@@ -34,7 +34,7 @@ assert memory.current() == saved["current"], "rebuilt memory differs from the sa
 
 allowed = list(memory.order)
 closed = [h for h in memory.history() if h["state"]["state"] != "open"]
-p = ns["REVIEW_PROMPT"].format(rules=ns["RULES"], since=allowed[0] + " onwards",
+p = ns["REVIEW_PROMPT"].format(links="\n".join(f'{d["id"]} | {d["src"]} | {d["relation"]} | {d["dst"]} | {d["line"]}' for d in memory.open_links()) or "(none)", rules=ns["RULES"], since=allowed[0] + " onwards",
         closed="\n".join(f'{h["person"]} | {h["text"]}' for h in closed) or "(none)",
         speakers=" and ".join(conv["speakers"]), people=", ".join(memory.people()) or "(none)",
         view="\n".join(f'{d["id"]} | {d["person"]} | {d["text"]} | {d["line"]}' for d in memory.open_notes()) or "(none)",
