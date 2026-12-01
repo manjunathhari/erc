@@ -1,0 +1,435 @@
+{
+ "sample_id": "synthetic-rahul-ananya",
+ "speakers": [
+  "Rahul",
+  "Ananya"
+ ],
+ "chats": [
+  {
+   "session": 1,
+   "date": "10:00 am on 12 January, 2025",
+   "turns": [
+    {
+     "id": "D1:1",
+     "speaker": "Ananya",
+     "text": "Hey, how was your holiday? Did you finally move into that new place?",
+     "caption": ""
+    },
+    {
+     "id": "D1:2",
+     "speaker": "Rahul",
+     "text": "Yeah, finally! We moved last weekend. I'm in Indiranagar now, not Whitefield. The commute was getting ridiculous, especially after I changed teams.",
+     "caption": ""
+    },
+    {
+     "id": "D1:3",
+     "speaker": "Ananya",
+     "text": "Oh, I thought you were still working from the Whitefield office.",
+     "caption": ""
+    },
+    {
+     "id": "D1:4",
+     "speaker": "Rahul",
+     "text": "No, that's changed too. I'm with the product analytics team now. Same company, but I moved from customer support in November. I'm still figuring things out. My manager is Meera, she's actually quite good.",
+     "caption": ""
+    },
+    {
+     "id": "D1:5",
+     "speaker": "Ananya",
+     "text": "That's a big change. And are you living alone?",
+     "caption": ""
+    },
+    {
+     "id": "D1:6",
+     "speaker": "Rahul",
+     "text": "No, my cousin Arjun is staying with me for a few months. He's doing a design course at Srishti. He was staying with his parents in Mysuru, but the daily travel was too much. He'll probably move into a hostel around June.",
+     "caption": ""
+    },
+    {
+     "id": "D1:7",
+     "speaker": "Ananya",
+     "text": "Nice. How's your mother doing?",
+     "caption": ""
+    },
+    {
+     "id": "D1:8",
+     "speaker": "Rahul",
+     "text": "Much better, thanks. Her knee surgery was in October. She's walking normally now, although the doctor told her not to start long walks yet. Dad still insists on driving her everywhere. You know how he is.",
+     "caption": ""
+    },
+    {
+     "id": "D1:9",
+     "speaker": "Ananya",
+     "text": "And your dog? I remember you were looking after Bruno.",
+     "caption": ""
+    },
+    {
+     "id": "D1:10",
+     "speaker": "Rahul",
+     "text": "Bruno is actually my sister's dog. He's with her in Mysuru. I only looked after him when she travelled last year. I keep telling her to bring him here, but the landlord doesn't allow pets.",
+     "caption": ""
+    },
+    {
+     "id": "D1:11",
+     "speaker": "Ananya",
+     "text": "Fair enough. So, are you still playing badminton on Sundays?",
+     "caption": ""
+    },
+    {
+     "id": "D1:12",
+     "speaker": "Rahul",
+     "text": "Not regularly. I stopped going to the old club after moving. I'm looking for something closer. I started swimming twice a week instead, at the apartment gym.",
+     "caption": ""
+    },
+    {
+     "id": "D1:13",
+     "speaker": "Ananya",
+     "text": "That's good. I should try swimming again.",
+     "caption": ""
+    },
+    {
+     "id": "D1:14",
+     "speaker": "Rahul",
+     "text": "You should. By the way, I'm planning to visit Mysuru around the first weekend of February. Mum's birthday is on the 8th, so we'll probably have dinner at home.",
+     "caption": ""
+    }
+   ]
+  },
+  {
+   "session": 2,
+   "date": "10:00 am on 4 March, 2025",
+   "turns": [
+    {
+     "id": "D2:1",
+     "speaker": "Ananya",
+     "text": "Did you go to Mysuru for your mum's birthday?",
+     "caption": ""
+    },
+    {
+     "id": "D2:2",
+     "speaker": "Rahul",
+     "text": "Yes, it was lovely. My sister came with Bruno. We had dinner at that small place near the palace, not the restaurant we went to last time. I can't remember its name.",
+     "caption": ""
+    },
+    {
+     "id": "D2:3",
+     "speaker": "Ananya",
+     "text": "How is your new job going?",
+     "caption": ""
+    },
+    {
+     "id": "D2:4",
+     "speaker": "Rahul",
+     "text": "Better now. Meera gave me ownership of the monthly reporting dashboard. I used to prepare support reports, so some of it is familiar. But now I also have to explain the numbers to the sales team.",
+     "caption": ""
+    },
+    {
+     "id": "D2:5",
+     "speaker": "Ananya",
+     "text": "Are you enjoying it?",
+     "caption": ""
+    },
+    {
+     "id": "D2:6",
+     "speaker": "Rahul",
+     "text": "Mostly, yes. The only problem is the late meetings. The Singapore team usually calls around 6:30 in the evening. Actually, no, that's changed recently. They moved the meeting to 5:30 because of their new schedule.",
+     "caption": ""
+    },
+    {
+     "id": "D2:7",
+     "speaker": "Ananya",
+     "text": "At least that's a little better. Are you still swimming?",
+     "caption": ""
+    },
+    {
+     "id": "D2:8",
+     "speaker": "Rahul",
+     "text": "I was, but I stopped in February. The pool was closed for maintenance for two weeks, and then I just got lazy. I've started walking in the mornings instead. Arjun comes with me sometimes, although he sleeps through most of my alarms.",
+     "caption": ""
+    },
+    {
+     "id": "D2:9",
+     "speaker": "Ananya",
+     "text": "Is he still planning to move to a hostel?",
+     "caption": ""
+    },
+    {
+     "id": "D2:10",
+     "speaker": "Rahul",
+     "text": "Probably not. He found a shared flat with two classmates near Yelahanka. He'll move there in July if everything works out. One of them is called Karthik; I met him last Sunday.",
+     "caption": ""
+    },
+    {
+     "id": "D2:11",
+     "speaker": "Ananya",
+     "text": "What about your own flat? Are you happy with it?",
+     "caption": ""
+    },
+    {
+     "id": "D2:12",
+     "speaker": "Rahul",
+     "text": "It's good, but I made a mistake earlier when I told you the rent was thirty thousand. It's thirty-two thousand, including maintenance. The landlord is Mr. Prakash. He's quite reasonable, though he still hasn't fixed the kitchen tap.",
+     "caption": ""
+    }
+   ]
+  },
+  {
+   "session": 3,
+   "date": "10:00 am on 19 June, 2025",
+   "turns": [
+    {
+     "id": "D3:1",
+     "speaker": "Ananya",
+     "text": "You disappeared! How are things?",
+     "caption": ""
+    },
+    {
+     "id": "D3:2",
+     "speaker": "Rahul",
+     "text": "Busy. We had a product launch last month. I went to Hyderabad for three days for the launch meeting. It was my first work trip since joining analytics.",
+     "caption": ""
+    },
+    {
+     "id": "D3:3",
+     "speaker": "Ananya",
+     "text": "Was Meera there too?",
+     "caption": ""
+    },
+    {
+     "id": "D3:4",
+     "speaker": "Rahul",
+     "text": "Yes, she was there with our director, Nikhil. I presented the dashboard to the leadership team. I was nervous, but it went well. Nikhil asked me to take over the quarterly customer-retention report as well.",
+     "caption": ""
+    },
+    {
+     "id": "D3:5",
+     "speaker": "Ananya",
+     "text": "That's great. Is that a promotion?",
+     "caption": ""
+    },
+    {
+     "id": "D3:6",
+     "speaker": "Rahul",
+     "text": "Not yet. It's more responsibility, no salary change so far. Meera said they'll review it in September.",
+     "caption": ""
+    },
+    {
+     "id": "D3:7",
+     "speaker": "Ananya",
+     "text": "And Arjun? Did he move?",
+     "caption": ""
+    },
+    {
+     "id": "D3:8",
+     "speaker": "Rahul",
+     "text": "Yes, he moved out in May, actually. I said July earlier, but his flatmates found a place sooner. He's living near Yelahanka now. He still comes over on weekends to do laundry, which is funny because he has a washing machine.",
+     "caption": ""
+    },
+    {
+     "id": "D3:9",
+     "speaker": "Ananya",
+     "text": "Ha! And your parents?",
+     "caption": ""
+    },
+    {
+     "id": "D3:10",
+     "speaker": "Rahul",
+     "text": "Dad retired in April. He was working at the bank in Mysuru. Now he spends most of his time gardening. Mum has started attending a music class on Tuesdays and Thursdays. She seems much happier.",
+     "caption": ""
+    },
+    {
+     "id": "D3:11",
+     "speaker": "Ananya",
+     "text": "That's lovely. Are you still in Indiranagar?",
+     "caption": ""
+    },
+    {
+     "id": "D3:12",
+     "speaker": "Rahul",
+     "text": "Yes, for now. But I might move closer to my office next year. I haven't decided. Also, I finally fixed the kitchen tap. Mr. Prakash sent a plumber in the first week of June.",
+     "caption": ""
+    },
+    {
+     "id": "D3:13",
+     "speaker": "Ananya",
+     "text": "What happened to your badminton plans?",
+     "caption": ""
+    },
+    {
+     "id": "D3:14",
+     "speaker": "Rahul",
+     "text": "I joined a weekend badminton group near Domlur in May. We play Saturday mornings, usually around 7. I still walk on weekdays, but I don't swim anymore.",
+     "caption": ""
+    }
+   ]
+  },
+  {
+   "session": 4,
+   "date": "10:00 am on 8 September, 2025",
+   "turns": [
+    {
+     "id": "D4:1",
+     "speaker": "Ananya",
+     "text": "Did your salary review happen?",
+     "caption": ""
+    },
+    {
+     "id": "D4:2",
+     "speaker": "Rahul",
+     "text": "Yes, last week. I got promoted to senior analyst, effective from September 1. The salary increase was about fifteen percent. Meera told me the official letter should arrive this week.",
+     "caption": ""
+    },
+    {
+     "id": "D4:3",
+     "speaker": "Ananya",
+     "text": "Brilliant! You must be happy.",
+     "caption": ""
+    },
+    {
+     "id": "D4:4",
+     "speaker": "Rahul",
+     "text": "Definitely. The quarterly report went well, and Nikhil mentioned it in the review. I'm still working with Meera, by the way. She hasn't moved teams.",
+     "caption": ""
+    },
+    {
+     "id": "D4:5",
+     "speaker": "Ananya",
+     "text": "Are you planning to celebrate?",
+     "caption": ""
+    },
+    {
+     "id": "D4:6",
+     "speaker": "Rahul",
+     "text": "We did, actually. My sister came to Bengaluru with Bruno, and we went to a café in Jayanagar. I wanted to take them to Indiranagar, but the place was too crowded. Bruno was not allowed inside, so we sat outside.",
+     "caption": ""
+    },
+    {
+     "id": "D4:7",
+     "speaker": "Ananya",
+     "text": "Is your sister still working in Mysuru?",
+     "caption": ""
+    },
+    {
+     "id": "D4:8",
+     "speaker": "Rahul",
+     "text": "Yes. She's a schoolteacher. She's thinking about doing a master's degree, maybe next year, but she hasn't applied anywhere. She teaches science to secondary-school students.",
+     "caption": ""
+    },
+    {
+     "id": "D4:9",
+     "speaker": "Ananya",
+     "text": "And your father? Is he enjoying retirement?",
+     "caption": ""
+    },
+    {
+     "id": "D4:10",
+     "speaker": "Rahul",
+     "text": "Very much. He joined a gardening group in his neighbourhood. They meet every Wednesday morning. He's growing tomatoes and chillies now. Mum still goes to music class twice a week.",
+     "caption": ""
+    },
+    {
+     "id": "D4:11",
+     "speaker": "Ananya",
+     "text": "Have you decided about moving?",
+     "caption": ""
+    },
+    {
+     "id": "D4:12",
+     "speaker": "Rahul",
+     "text": "I think I'll stay in Indiranagar until the lease ends in January. The office is actually moving to Koramangala in December, so I'll reconsider after that. I don't want to move twice in a few months.",
+     "caption": ""
+    }
+   ]
+  },
+  {
+   "session": 5,
+   "date": "10:00 am on 16 February, 2026",
+   "turns": [
+    {
+     "id": "D5:1",
+     "speaker": "Ananya",
+     "text": "So, did you move after the lease ended?",
+     "caption": ""
+    },
+    {
+     "id": "D5:2",
+     "speaker": "Rahul",
+     "text": "Yes! I moved to Koramangala in the last week of January. I'm renting a two-bedroom apartment now. It's forty thousand a month, excluding electricity. The office move happened in December, so the new place is much more convenient.",
+     "caption": ""
+    },
+    {
+     "id": "D5:3",
+     "speaker": "Ananya",
+     "text": "Are you living alone again?",
+     "caption": ""
+    },
+    {
+     "id": "D5:4",
+     "speaker": "Rahul",
+     "text": "Yes. Arjun is still near Yelahanka, and he's almost finished with his design course. He's looking for an internship now. He might apply to a company in Bengaluru, but nothing is confirmed.",
+     "caption": ""
+    },
+    {
+     "id": "D5:5",
+     "speaker": "Ananya",
+     "text": "How's work? Still with Meera?",
+     "caption": ""
+    },
+    {
+     "id": "D5:6",
+     "speaker": "Rahul",
+     "text": "Yes, still reporting to Meera. I'm leading the retention dashboard now, and I also mentor a new analyst called Divya. She joined in January. Nikhil is still the director.",
+     "caption": ""
+    },
+    {
+     "id": "D5:7",
+     "speaker": "Ananya",
+     "text": "Have you taken a holiday recently?",
+     "caption": ""
+    },
+    {
+     "id": "D5:8",
+     "speaker": "Rahul",
+     "text": "I went to Coorg with my parents in December. We stayed for three nights. Dad wanted to drive, but I drove most of the way because he doesn't enjoy night driving anymore. Mum loved the coffee estate tour.",
+     "caption": ""
+    },
+    {
+     "id": "D5:9",
+     "speaker": "Ananya",
+     "text": "Did you take Bruno?",
+     "caption": ""
+    },
+    {
+     "id": "D5:10",
+     "speaker": "Rahul",
+     "text": "No, Bruno stayed with my sister. Actually, my sister is planning to move to Bengaluru later this year if she gets a transfer. She hasn't received confirmation yet.",
+     "caption": ""
+    },
+    {
+     "id": "D5:11",
+     "speaker": "Ananya",
+     "text": "Are you playing badminton?",
+     "caption": ""
+    },
+    {
+     "id": "D5:12",
+     "speaker": "Rahul",
+     "text": "Yes, Saturday mornings are still badminton. I stopped the morning walks when I moved because the new apartment has a small gym. I've started using the treadmill three times a week instead.",
+     "caption": ""
+    },
+    {
+     "id": "D5:13",
+     "speaker": "Ananya",
+     "text": "Sounds like things are settling down.",
+     "caption": ""
+    },
+    {
+     "id": "D5:14",
+     "speaker": "Rahul",
+     "text": "They are. Oh, and remember I said I might move closer to the office? That's what I did. I think this place will work for at least another year.",
+     "caption": ""
+    }
+   ]
+  }
+ ]
+}

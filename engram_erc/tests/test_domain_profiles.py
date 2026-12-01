@@ -599,9 +599,70 @@ ERC_1X_SHA256_AT_0_4_0 = {
 }
 
 
-@pytest.mark.parametrize("rel", sorted(ERC_1X_SHA256_AT_0_4_0))
+# The table above is the historical record of the 0.4.0 release and is never edited: its own digest is pinned below.
+# A file changed on purpose after 0.4.0 is listed here with the release that changed it and the reason, and is held
+# to that release pin instead. Every other file stays held to its 0.4.0 bytes.
+ERC_1X_HISTORICAL_TABLE_SHA256 = "1d72e781ec1dcd5fcbbf20ad1580cd28d6321047cf1498d33049fe1763e53dda"
+ERC_1X_RELEASE_PINS = {
+    # file: (sha256, release, increment and reason)
+    "contracts.py": ("64ebe6722c734ad87f6163007b7c403b057765ba0fe1c3a6b7042a058e9fe8cd", "0.5.0",
+                     "B1 temporal contract: additive keyword-only TimeInterval fields, BoundaryStatus, Occurrence, "
+                     "Proposition.occurred. No existing behaviour changed."),
+    "primitives/comparison.py": ("ead6a041f46db99faac626d43493350bcaaae3329316251322484a1411f20d8f", "0.6.0",
+                                 "B3 temporal comparison: the temporal relation reads the 0.5.0 contract (certain overlap only "
+                                 "when the certain parts of both intervals share time; disjointness unchanged), and two events "
+                                 "are compared by their occurrence windows. Intervals with none of the 0.5.0 fields compare "
+                                 "exactly as before."),
+    "rules.py": ("7ab5c9ff4d56eabd0c629dba3f2d38ac989d0020b0b42b65a81c19fad2d80cb3", "0.8.0",
+                 'B5 conclusion temporal propagation: ConclusionTime and ConclusionTimeKind, and an optional '
+                 'keyword-only `conclusion_time` on a rule, validated when the rule is built (while_all needs an '
+                 'overlaps requirement between every pair of its premises). Before it, 0.7.0 (B4): an optional '
+                 'keyword-only name on a premise pattern, TemporalConstraint, TemporalRequirementKind and `temporal`. '
+                 'A rule built in any earlier way is the rule it was.'),
+    "inference.py": ("c91b3fa7b3bd456c58fba6b311b35e45d243e1fc7a16c6fea00c75fb1d436b1f", "0.8.0",
+                     'B5 conclusion temporal propagation: the conclusion of a rule that declares carries the declared '
+                     'time; its status is recorded on the inference step; a second derivation of the same conclusion is '
+                     'recorded as an alternative step, and a stated proposition never absorbs it. Before it, 0.7.0 (B4): a '
+                     'match fires only if its declared requirements are established. A rule that declares nothing runs '
+                     'exactly as before.'),
+    "orchestration.py": ("1d837f2a57d5b6a8b3308de6c0431b21fe1c0487a6527b1ed254cadff3bdcea7", "0.8.0",
+                         'B5 conclusion temporal propagation: one uncertainty item per conclusion whose time is not '
+                         'established, worded from the step record. Before it, 0.7.0 (B4): one uncertainty item per '
+                         'indeterminate match, worded from a verified second run of the check; engine_version is the package '
+                         'version.'),
+    "evaluation.py": ("3fd9a65a57fc6fc83ccff9de2acc3038056c2d5443b94393703b6cccb692f99f", "0.8.0",
+                      'B5 conclusion temporal propagation: each derivation of a conclusion is decided on its own stated '
+                      'propositions and the best outcome is taken; DerivationEvaluation and '
+                      'ConclusionEvaluation.derivations; a time not established caps accepted at provisional; at most 64 '
+                      'derivations, chosen by content, with no outcome against the conclusion from an incomplete search. A '
+                      'conclusion with one derivation is evaluated exactly as before.'),
+}
+ERC_1X_FILES_CHANGED_SINCE_0_4_0 = {"contracts.py", "primitives/comparison.py", "rules.py", "inference.py", "orchestration.py",
+                                    "evaluation.py"}
+
+
+def test_the_0_4_0_hash_table_is_kept_as_an_unedited_historical_record():
+    assert len(ERC_1X_SHA256_AT_0_4_0) == 14
+    canonical = "\n".join(f"{rel} {digest}" for rel, digest in sorted(ERC_1X_SHA256_AT_0_4_0.items()))
+    assert hashlib.sha256(canonical.encode()).hexdigest() == ERC_1X_HISTORICAL_TABLE_SHA256
+
+
+def test_only_the_approved_erc_1x_files_have_changed_since_0_4_0():
+    assert set(ERC_1X_RELEASE_PINS) == ERC_1X_FILES_CHANGED_SINCE_0_4_0
+    assert set(ERC_1X_RELEASE_PINS) <= set(ERC_1X_SHA256_AT_0_4_0)
+    for rel, (digest, release, reason) in ERC_1X_RELEASE_PINS.items():
+        assert digest != ERC_1X_SHA256_AT_0_4_0[rel], f"{rel} is listed as changed but still has its 0.4.0 bytes"
+        assert release and reason.strip(), f"{rel}: a changed file needs its release and its reason"
+
+
+@pytest.mark.parametrize("rel", sorted(set(ERC_1X_SHA256_AT_0_4_0) - set(ERC_1X_RELEASE_PINS)))
 def test_erc_1x_files_are_byte_identical_to_0_4_0(rel):
     assert hashlib.sha256((PKG / rel).read_bytes()).hexdigest() == ERC_1X_SHA256_AT_0_4_0[rel]
+
+
+@pytest.mark.parametrize("rel", sorted(ERC_1X_RELEASE_PINS))
+def test_erc_1x_files_changed_since_0_4_0_match_their_release_pin(rel):
+    assert hashlib.sha256((PKG / rel).read_bytes()).hexdigest() == ERC_1X_RELEASE_PINS[rel][0]
 
 
 # --------------------------------------------------------------------------
@@ -795,7 +856,7 @@ def test_legacy_request_runs_end_to_end_with_old_names():
 
 
 def test_version_comes_from_version_file():
-    assert engram_erc.__version__ == (PKG / "VERSION").read_text().strip() == "0.4.1"
+    assert engram_erc.__version__ == (PKG / "VERSION").read_text().strip() == "0.8.0"
 
 
 @pytest.mark.parametrize("module", ["engram_erc.examples.general_incident",
