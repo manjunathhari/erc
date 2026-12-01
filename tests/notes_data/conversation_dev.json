@@ -1,0 +1,687 @@
+{
+ "sample_id": "synthetic-dev-maya",
+ "speakers": [
+  "Dev",
+  "Maya"
+ ],
+ "chats": [
+  {
+   "session": 1,
+   "date": "10:00 am on 6 February, 2025",
+   "turns": [
+    {
+     "id": "D1:1",
+     "speaker": "Maya",
+     "text": "You look exhausted. Are things still hectic at work?",
+     "caption": ""
+    },
+    {
+     "id": "D1:2",
+     "speaker": "Dev",
+     "text": "A bit, but it's a different kind of hectic now. I moved from customer support into operations in January. I was in support for nearly four years, reporting to Farah. My new manager is Joel, and I'm still learning how the operations team works.",
+     "caption": ""
+    },
+    {
+     "id": "D1:3",
+     "speaker": "Maya",
+     "text": "I thought you were going to move into product analytics.",
+     "caption": ""
+    },
+    {
+     "id": "D1:4",
+     "speaker": "Dev",
+     "text": "That was the original idea. The analytics opening was put on hold, and Joel offered me an operations role instead. It isn't exactly what I planned, but I get to work with several teams, which is useful.",
+     "caption": ""
+    },
+    {
+     "id": "D1:5",
+     "speaker": "Maya",
+     "text": "Are you still living in HSR Layout?",
+     "caption": ""
+    },
+    {
+     "id": "D1:6",
+     "speaker": "Dev",
+     "text": "No, I moved to Jayanagar in November. I looked at two places near Koramangala, but they were noisy. The apartment I chose is close to a park. It's a one-bedroom on the third floor. The rent is twenty-eight thousand a month, plus electricity.",
+     "caption": ""
+    },
+    {
+     "id": "D1:7",
+     "speaker": "Maya",
+     "text": "Wasn't it thirty thousand?",
+     "caption": ""
+    },
+    {
+     "id": "D1:8",
+     "speaker": "Dev",
+     "text": "That was the first apartment I considered. This one is twenty-eight. The landlord is Mrs. Rao. She's friendly, but she replies to messages very slowly.",
+     "caption": ""
+    },
+    {
+     "id": "D1:9",
+     "speaker": "Maya",
+     "text": "Are you living alone?",
+     "caption": ""
+    },
+    {
+     "id": "D1:10",
+     "speaker": "Dev",
+     "text": "Mostly. My younger brother Kiran stayed with me for three weeks while he searched for a room. He moved into a shared flat near BTM at the end of January. He finished his computer-science degree last year and is doing a six-month data analytics course.",
+     "caption": ""
+    },
+    {
+     "id": "D1:11",
+     "speaker": "Maya",
+     "text": "Has he found an internship?",
+     "caption": ""
+    },
+    {
+     "id": "D1:12",
+     "speaker": "Dev",
+     "text": "Not yet. He's applying to a few places. He keeps aiming for the big technology companies, but I told him smaller firms can offer good experience too.",
+     "caption": ""
+    },
+    {
+     "id": "D1:13",
+     "speaker": "Maya",
+     "text": "How are your parents?",
+     "caption": ""
+    },
+    {
+     "id": "D1:14",
+     "speaker": "Dev",
+     "text": "They're doing well. Dad retired from the postal department in September. Mum teaches piano from home. She has around eight students, mostly children from the neighbourhood. Dad makes tea during the lessons and sometimes tries to give the children advice.",
+     "caption": ""
+    },
+    {
+     "id": "D1:15",
+     "speaker": "Maya",
+     "text": "Does your mum still teach at the community centre on Thursdays?",
+     "caption": ""
+    },
+    {
+     "id": "D1:16",
+     "speaker": "Dev",
+     "text": "No, that stopped during the renovation last year. She teaches at home on Tuesdays and Fridays now. She may start a small group class again later, but nothing is arranged.",
+     "caption": ""
+    },
+    {
+     "id": "D1:17",
+     "speaker": "Maya",
+     "text": "Are you cycling on weekends?",
+     "caption": ""
+    },
+    {
+     "id": "D1:18",
+     "speaker": "Dev",
+     "text": "I sold my old blue bicycle in December because the brakes were unreliable. I bought a second-hand grey hybrid last month. I ride around Lalbagh early on Sundays when the weather is good. I don't go every week.",
+     "caption": ""
+    },
+    {
+     "id": "D1:19",
+     "speaker": "Maya",
+     "text": "You should join our group ride. We start at six-thirty.",
+     "caption": ""
+    },
+    {
+     "id": "D1:20",
+     "speaker": "Dev",
+     "text": "I can manage seven, maybe. Six-thirty is too ambitious for me. I might visit my parents in Hubballi over the long weekend in March. Dad's birthday is on the fourteenth, and my sister wants everyone to come.",
+     "caption": ""
+    },
+    {
+     "id": "D1:21",
+     "speaker": "Maya",
+     "text": "Your sister Nisha is still in Hubballi, right?",
+     "caption": ""
+    },
+    {
+     "id": "D1:22",
+     "speaker": "Dev",
+     "text": "Yes. She works at a bank there. She's married to Rohan, and they have a daughter called Tara. Tara turned four in January and is obsessed with dinosaurs. She knows the names of far more dinosaurs than I do.",
+     "caption": ""
+    }
+   ]
+  },
+  {
+   "session": 2,
+   "date": "10:00 am on 21 March, 2025",
+   "turns": [
+    {
+     "id": "D2:1",
+     "speaker": "Maya",
+     "text": "Did you get to Hubballi for your dad's birthday?",
+     "caption": ""
+    },
+    {
+     "id": "D2:2",
+     "speaker": "Dev",
+     "text": "I did, but not over the long weekend. The train was full, so I took a bus on Friday night and arrived on Saturday morning, the fifteenth. We had lunch at home. Nisha made Dad's favourite lemon rice, and Tara decorated the cake with far too many candles.",
+     "caption": ""
+    },
+    {
+     "id": "D2:3",
+     "speaker": "Maya",
+     "text": "How is retirement treating your dad?",
+     "caption": ""
+    },
+    {
+     "id": "D2:4",
+     "speaker": "Dev",
+     "text": "He has joined a walking group. They meet near the lake at six in the morning, three days a week. He says it's for fitness, but I think he mostly enjoys the gossip. Mum has added a Wednesday piano class.",
+     "caption": ""
+    },
+    {
+     "id": "D2:5",
+     "speaker": "Maya",
+     "text": "Any news from Kiran?",
+     "caption": ""
+    },
+    {
+     "id": "D2:6",
+     "speaker": "Dev",
+     "text": "He got a three-month internship at a small company called BrightPath. It's in Koramangala, and he started last Monday. His supervisor is Anita. He has to give a short update every Friday, which makes him nervous, but Anita seems patient.",
+     "caption": ""
+    },
+    {
+     "id": "D2:7",
+     "speaker": "Maya",
+     "text": "Are you enjoying operations?",
+     "caption": ""
+    },
+    {
+     "id": "D2:8",
+     "speaker": "Dev",
+     "text": "More than I expected. Joel asked me to coordinate the weekly service review. I collect numbers from four teams and prepare a summary. I don't manage anyone, but I have to chase people for updates. That's the part I find tiring.",
+     "caption": ""
+    },
+    {
+     "id": "D2:9",
+     "speaker": "Maya",
+     "text": "Do you still work from home on Fridays?",
+     "caption": ""
+    },
+    {
+     "id": "D2:10",
+     "speaker": "Dev",
+     "text": "I used to. The arrangement changed this month: Wednesday is now my work-from-home day because the office has made it a quiet day. I go in on Fridays.",
+     "caption": ""
+    },
+    {
+     "id": "D2:11",
+     "speaker": "Maya",
+     "text": "Did Mrs. Rao fix the bathroom leak?",
+     "caption": ""
+    },
+    {
+     "id": "D2:12",
+     "speaker": "Dev",
+     "text": "Yes, on the tenth. A plumber found a loose pipe behind the washing machine. I had to clear the utility area. I don't own a washing machine, by the way. The machine belongs to the landlord and came with the apartment.",
+     "caption": ""
+    },
+    {
+     "id": "D2:13",
+     "speaker": "Maya",
+     "text": "I thought you bought one when you moved.",
+     "caption": ""
+    },
+    {
+     "id": "D2:14",
+     "speaker": "Dev",
+     "text": "No, I bought a small refrigerator. I should have explained that better. The washing machine was already there.",
+     "caption": ""
+    },
+    {
+     "id": "D2:15",
+     "speaker": "Maya",
+     "text": "Are you still cycling in Lalbagh?",
+     "caption": ""
+    },
+    {
+     "id": "D2:16",
+     "speaker": "Dev",
+     "text": "Not every week. A friend showed me a twelve-kilometre loop from Jayanagar to Basavanagudi and back. I use that route on Sunday mornings if I don't have family plans.",
+     "caption": ""
+    },
+    {
+     "id": "D2:17",
+     "speaker": "Maya",
+     "text": "Have you booked your summer holiday?",
+     "caption": ""
+    },
+    {
+     "id": "D2:18",
+     "speaker": "Dev",
+     "text": "Nothing is booked. Nisha suggested Gokarna in May, but Tara gets carsick, so they may prefer somewhere closer. I'm thinking about Chikmagalur with Sameer and Latha. Sameer was my college roommate, and Latha joined our cycling group last year.",
+     "caption": ""
+    },
+    {
+     "id": "D2:19",
+     "speaker": "Maya",
+     "text": "Are they both keen on hiking?",
+     "caption": ""
+    },
+    {
+     "id": "D2:20",
+     "speaker": "Dev",
+     "text": "Yes, which is why I'm suspicious of their plans. Sameer says every walk is easy, and then it turns into a three-hour climb. I told them I won't agree to a sunrise trek until I see the actual route.",
+     "caption": ""
+    }
+   ]
+  },
+  {
+   "session": 3,
+   "date": "10:00 am on 9 June, 2025",
+   "turns": [
+    {
+     "id": "D3:1",
+     "speaker": "Maya",
+     "text": "Did you end up going to Chikmagalur?",
+     "caption": ""
+    },
+    {
+     "id": "D3:2",
+     "speaker": "Dev",
+     "text": "Yes, during the second week of May. We stayed two nights at a homestay outside town called Green Fern. The owner was Mr. Joseph. The coffee estate walk was excellent, although our room was colder than we expected.",
+     "caption": ""
+    },
+    {
+     "id": "D3:3",
+     "speaker": "Maya",
+     "text": "Was it you, Sameer and Latha?",
+     "caption": ""
+    },
+    {
+     "id": "D3:4",
+     "speaker": "Dev",
+     "text": "Exactly. We drove up on Friday after work and returned on Sunday afternoon. Sameer drove his car. I took the first driving shift, but after Sakleshpur he took over because he knows those roads better.",
+     "caption": ""
+    },
+    {
+     "id": "D3:5",
+     "speaker": "Maya",
+     "text": "Did you do the sunrise trek after all?",
+     "caption": ""
+    },
+    {
+     "id": "D3:6",
+     "speaker": "Dev",
+     "text": "Unfortunately, yes. We started at five-thirty and walked for nearly three hours. The view was worth it, but I complained for the first forty minutes. Latha still says it was an easy walk.",
+     "caption": ""
+    },
+    {
+     "id": "D3:7",
+     "speaker": "Maya",
+     "text": "How is work?",
+     "caption": ""
+    },
+    {
+     "id": "D3:8",
+     "speaker": "Dev",
+     "text": "Joel asked me to lead a project to reduce repeat customer complaints. It's a three-month project role, not a promotion. I work with Priya from engineering and Omar from support. We have to present the results at the end of August.",
+     "caption": ""
+    },
+    {
+     "id": "D3:9",
+     "speaker": "Maya",
+     "text": "Are you still coordinating the weekly service review?",
+     "caption": ""
+    },
+    {
+     "id": "D3:10",
+     "speaker": "Dev",
+     "text": "Yes. Priya now prepares the engineering numbers, but I combine the four team updates and send the summary on Thursday afternoon. The review meeting moved from Friday to Thursday at four.",
+     "caption": ""
+    },
+    {
+     "id": "D3:11",
+     "speaker": "Maya",
+     "text": "That's a lot of meetings.",
+     "caption": ""
+    },
+    {
+     "id": "D3:12",
+     "speaker": "Dev",
+     "text": "It is. I'm trying to keep Tuesday mornings free for focused work. Joel agreed, unless something urgent comes up.",
+     "caption": ""
+    },
+    {
+     "id": "D3:13",
+     "speaker": "Maya",
+     "text": "Has Kiran finished his internship?",
+     "caption": ""
+    },
+    {
+     "id": "D3:14",
+     "speaker": "Dev",
+     "text": "Not yet. It ends this month. BrightPath offered to extend it by another month, but he hasn't decided. He has an interview with a larger company next week. He's leaning towards that company because it has a formal training programme.",
+     "caption": ""
+    },
+    {
+     "id": "D3:15",
+     "speaker": "Maya",
+     "text": "How are your parents?",
+     "caption": ""
+    },
+    {
+     "id": "D3:16",
+     "speaker": "Dev",
+     "text": "Dad has started volunteering at the local library. He goes on Monday and Thursday afternoons. Mum's piano students are preparing for a small recital in July. Tara wants to play a song too, but I suspect she mostly wants to wear a sparkly dress.",
+     "caption": ""
+    },
+    {
+     "id": "D3:17",
+     "speaker": "Maya",
+     "text": "Will you go to the recital?",
+     "caption": ""
+    },
+    {
+     "id": "D3:18",
+     "speaker": "Dev",
+     "text": "If it's on the nineteenth, yes. Mum hasn't confirmed the date. I may take the train this time because the overnight bus was uncomfortable.",
+     "caption": ""
+    },
+    {
+     "id": "D3:19",
+     "speaker": "Maya",
+     "text": "How's the apartment?",
+     "caption": ""
+    },
+    {
+     "id": "D3:20",
+     "speaker": "Dev",
+     "text": "Good, but I need to correct something about the rent. I said it included maintenance. It doesn't. The base rent is twenty-six thousand five hundred, and maintenance is another fifteen hundred. So the total is twenty-eight thousand before electricity. Mrs. Rao clarified it when I renewed the agreement.",
+     "caption": ""
+    },
+    {
+     "id": "D3:21",
+     "speaker": "Maya",
+     "text": "When does your lease end?",
+     "caption": ""
+    },
+    {
+     "id": "D3:22",
+     "speaker": "Dev",
+     "text": "At the end of October. I might renew for six months, but I'm also looking at places closer to the office. The office may move to Bellandur early next year, though nobody has confirmed it.",
+     "caption": ""
+    }
+   ]
+  },
+  {
+   "session": 4,
+   "date": "10:00 am on 28 August, 2025",
+   "turns": [
+    {
+     "id": "D4:1",
+     "speaker": "Maya",
+     "text": "How did the complaints project go?",
+     "caption": ""
+    },
+    {
+     "id": "D4:2",
+     "speaker": "Dev",
+     "text": "We presented the results yesterday. Repeat complaints fell by about eleven percent in the pilot group. Joel was pleased. Priya explained the technical work, I covered the weekly trend and customer examples, and Omar collected feedback from support.",
+     "caption": ""
+    },
+    {
+     "id": "D4:3",
+     "speaker": "Maya",
+     "text": "Does that mean a promotion?",
+     "caption": ""
+    },
+    {
+     "id": "D4:4",
+     "speaker": "Dev",
+     "text": "Not immediately. Joel said they'll consider me for a senior operations role during the October review. He wants me to document the process and train someone else to run the weekly service review first.",
+     "caption": ""
+    },
+    {
+     "id": "D4:5",
+     "speaker": "Maya",
+     "text": "Who will take it over?",
+     "caption": ""
+    },
+    {
+     "id": "D4:6",
+     "speaker": "Dev",
+     "text": "Farah. She's been in the team for two years and knows the data well. I'll train her in September. She should take over the Thursday summary from October if the handover goes smoothly.",
+     "caption": ""
+    },
+    {
+     "id": "D4:7",
+     "speaker": "Maya",
+     "text": "Are you renewing the apartment?",
+     "caption": ""
+    },
+    {
+     "id": "D4:8",
+     "speaker": "Dev",
+     "text": "Probably, but only until March. The Bellandur office move is now confirmed for February, not January as people first said. I don't want a long lease until I know how often I'll need to commute.",
+     "caption": ""
+    },
+    {
+     "id": "D4:9",
+     "speaker": "Maya",
+     "text": "Would you move to Bellandur?",
+     "caption": ""
+    },
+    {
+     "id": "D4:10",
+     "speaker": "Dev",
+     "text": "Maybe. I like Jayanagar, and my parents can reach it easily. But traffic to Bellandur is awful. I might look around HSR or Sarjapur Road. I haven't decided.",
+     "caption": ""
+    },
+    {
+     "id": "D4:11",
+     "speaker": "Maya",
+     "text": "Did you go to the recital in July?",
+     "caption": ""
+    },
+    {
+     "id": "D4:12",
+     "speaker": "Dev",
+     "text": "Yes, on the twentieth. It was at a small music school, not the community centre. Tara played a simple keyboard piece. She missed one note and carried on as if nothing happened. Dad recorded the ceiling for the first two minutes.",
+     "caption": ""
+    },
+    {
+     "id": "D4:13",
+     "speaker": "Maya",
+     "text": "What happened with Kiran's interview?",
+     "caption": ""
+    },
+    {
+     "id": "D4:14",
+     "speaker": "Dev",
+     "text": "He got the offer. He joined Northstar Data in July as a junior analyst, so he didn't extend at BrightPath. His office is in Manyata Tech Park, and he moved into a shared apartment near Hebbal with Sandeep and Akhil.",
+     "caption": ""
+    },
+    {
+     "id": "D4:15",
+     "speaker": "Maya",
+     "text": "I thought he was staying near Koramangala.",
+     "caption": ""
+    },
+    {
+     "id": "D4:16",
+     "speaker": "Dev",
+     "text": "That was the plan in March. The new job is on the other side of town, so he moved in July. I met his flatmates once; they seem nice.",
+     "caption": ""
+    },
+    {
+     "id": "D4:17",
+     "speaker": "Maya",
+     "text": "Are you still cycling every Sunday?",
+     "caption": ""
+    },
+    {
+     "id": "D4:18",
+     "speaker": "Dev",
+     "text": "Not every Sunday. I slipped on a wet turn in early August and hurt my wrist. Nothing serious, but I stopped cycling for three weeks. I'm back now, doing shorter rides. I sold the grey hybrid last month and bought a red one with better brakes.",
+     "caption": ""
+    },
+    {
+     "id": "D4:19",
+     "speaker": "Maya",
+     "text": "You change bikes more often than I change shoes.",
+     "caption": ""
+    },
+    {
+     "id": "D4:20",
+     "speaker": "Dev",
+     "text": "The red one is only the third bicycle I've owned. The first was from college. I'm also thinking about taking my parents to Hampi in November. Dad has wanted to go for years. It depends on Mum's teaching schedule.",
+     "caption": ""
+    }
+   ]
+  },
+  {
+   "session": 5,
+   "date": "10:00 am on 14 January, 2026",
+   "turns": [
+    {
+     "id": "D5:1",
+     "speaker": "Maya",
+     "text": "Happy new year! Did the Hampi trip happen?",
+     "caption": ""
+    },
+    {
+     "id": "D5:2",
+     "speaker": "Dev",
+     "text": "Yes, in the first week of December. It was just the three of us. Nisha and her family couldn't come because Tara had a school event. We stayed three nights. Dad loved the ruins, and Mum liked the coracle ride, although she was nervous at first.",
+     "caption": ""
+    },
+    {
+     "id": "D5:3",
+     "speaker": "Maya",
+     "text": "How did you get there?",
+     "caption": ""
+    },
+    {
+     "id": "D5:4",
+     "speaker": "Dev",
+     "text": "We took a train to Hospet and hired a car. I didn't drive. Dad wanted to drive, but I convinced him it would be easier to hire someone. The driver was Basavaraj, and he knew some quieter places.",
+     "caption": ""
+    },
+    {
+     "id": "D5:5",
+     "speaker": "Maya",
+     "text": "Did you move house after the lease ended?",
+     "caption": ""
+    },
+    {
+     "id": "D5:6",
+     "speaker": "Dev",
+     "text": "Not yet. I'm still in Jayanagar. I renewed the lease until the end of March because the office move was postponed. It's now expected in April. I was wrong when I said February was confirmed; the facilities team delayed it.",
+     "caption": ""
+    },
+    {
+     "id": "D5:7",
+     "speaker": "Maya",
+     "text": "So you'll wait until April?",
+     "caption": ""
+    },
+    {
+     "id": "D5:8",
+     "speaker": "Dev",
+     "text": "Yes. If the move actually happens, I'll look around HSR. If it gets postponed again, I'll probably stay here. Mrs. Rao agreed not to increase the rent during this short extension.",
+     "caption": ""
+    },
+    {
+     "id": "D5:9",
+     "speaker": "Maya",
+     "text": "Any news about the promotion?",
+     "caption": ""
+    },
+    {
+     "id": "D5:10",
+     "speaker": "Dev",
+     "text": "I got it in October. I'm senior operations analyst, effective from the first of November. My salary increased by twelve percent. Farah took over the Thursday service summary, and I review it rather than prepare it.",
+     "caption": ""
+    },
+    {
+     "id": "D5:11",
+     "speaker": "Maya",
+     "text": "Congratulations! Are you still working with Joel?",
+     "caption": ""
+    },
+    {
+     "id": "D5:12",
+     "speaker": "Dev",
+     "text": "Yes, Joel is still my manager. Priya moved to another project in December, but Omar is still in the complaints group. Our new engineering contact is Leena.",
+     "caption": ""
+    },
+    {
+     "id": "D5:13",
+     "speaker": "Maya",
+     "text": "Is Kiran happy at Northstar?",
+     "caption": ""
+    },
+    {
+     "id": "D5:14",
+     "speaker": "Dev",
+     "text": "Mostly. He passed probation in December. He works on data quality now, not dashboard design as he expected. He says it's repetitive, but he's learning. He and Sandeep still share the flat near Hebbal. Akhil moved out in November, and Vivek took his room.",
+     "caption": ""
+    },
+    {
+     "id": "D5:15",
+     "speaker": "Maya",
+     "text": "How are your parents?",
+     "caption": ""
+    },
+    {
+     "id": "D5:16",
+     "speaker": "Dev",
+     "text": "Good. Dad still volunteers at the library on Mondays and Thursdays. He stopped the walking group during the monsoon but started again this month. Mum has six piano students now, not eight. Two families moved away, and she decided not to replace them.",
+     "caption": ""
+    },
+    {
+     "id": "D5:17",
+     "speaker": "Maya",
+     "text": "Does Nisha still work at the bank?",
+     "caption": ""
+    },
+    {
+     "id": "D5:18",
+     "speaker": "Dev",
+     "text": "Yes, at the same branch in Hubballi. She applied for a transfer to Bengaluru in November but hasn't heard back. Rohan's job is in Hubballi, so they won't move unless both can arrange something. Tara is five now and has started swimming lessons.",
+     "caption": ""
+    },
+    {
+     "id": "D5:19",
+     "speaker": "Maya",
+     "text": "Are you cycling after the wrist injury?",
+     "caption": ""
+    },
+    {
+     "id": "D5:20",
+     "speaker": "Dev",
+     "text": "Yes, Sunday mornings when the weather is good. I don't go to Lalbagh every time; sometimes Sameer and I ride towards Basavanagudi. Latha has stopped cycling because she's training for a ten-kilometre run.",
+     "caption": ""
+    },
+    {
+     "id": "D5:21",
+     "speaker": "Maya",
+     "text": "What are you planning this year?",
+     "caption": ""
+    },
+    {
+     "id": "D5:22",
+     "speaker": "Dev",
+     "text": "I want a proper holiday in June. Maybe Kerala, but I haven't chosen a place. Sameer wants Wayanad, and Latha suggested Varkala. Nothing is booked. I'm also thinking about a part-time course in process improvement. Joel said it could help if I want a team-lead role later, but I haven't enrolled or been approved for anything.",
+     "caption": ""
+    },
+    {
+     "id": "D5:23",
+     "speaker": "Maya",
+     "text": "You should take a break before signing up for another course.",
+     "caption": ""
+    },
+    {
+     "id": "D5:24",
+     "speaker": "Dev",
+     "text": "Probably. For now, I'm trying to keep Sundays free, cycle a little, and stop checking work messages after dinner. We'll see how long that lasts.",
+     "caption": ""
+    }
+   ]
+  }
+ ]
+}

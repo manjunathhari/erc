@@ -1,0 +1,735 @@
+{
+ "sample_id": "synthetic-maya-rohan",
+ "speakers": [
+  "Maya",
+  "Rohan"
+ ],
+ "chats": [
+  {
+   "session": 1,
+   "date": "10:00 am on 18 January, 2025",
+   "turns": [
+    {
+     "id": "D1:1",
+     "speaker": "Maya",
+     "text": "I finally handed in the keys to the old place yesterday. I thought I would feel relieved, but mostly I feel strange. Five years in one apartment is a long time, even if the kitchen tap never stopped dripping.",
+     "caption": ""
+    },
+    {
+     "id": "D1:2",
+     "speaker": "Rohan",
+     "text": "You were in Indiranagar, right? I remember you saying the landlord kept postponing the plumbing repair. Where have you landed now?",
+     "caption": ""
+    },
+    {
+     "id": "D1:3",
+     "speaker": "Maya",
+     "text": "A two-bedroom flat in Banashankari, near the metro. I called it a three-bedroom once, but I was counting the tiny study nook as a bedroom. It has two actual bedrooms and a separate study area.",
+     "caption": ""
+    },
+    {
+     "id": "D1:4",
+     "speaker": "Rohan",
+     "text": "Is the rent still around thirty thousand?",
+     "caption": ""
+    },
+    {
+     "id": "D1:5",
+     "speaker": "Maya",
+     "text": "The rent is 32,000, not 30,000. Maintenance is another 2,000, so the monthly housing payment is 34,000 before electricity and internet. The deposit was three months of rent, excluding maintenance.",
+     "caption": ""
+    },
+    {
+     "id": "D1:6",
+     "speaker": "Rohan",
+     "text": "And are you still working from home most days?",
+     "caption": ""
+    },
+    {
+     "id": "D1:7",
+     "speaker": "Maya",
+     "text": "Mostly. The company wants us in the office on Wednesdays. The office is in Koramangala, so the metro and a short auto ride should be easier than driving. I sold the old scooter in December because its battery kept failing.",
+     "caption": ""
+    },
+    {
+     "id": "D1:8",
+     "speaker": "Rohan",
+     "text": "Did you replace it?",
+     "caption": ""
+    },
+    {
+     "id": "D1:9",
+     "speaker": "Maya",
+     "text": "Not yet. I might buy a used electric scooter after I settle in, but that is only an idea. I have not shortlisted anything or paid a booking amount.",
+     "caption": ""
+    },
+    {
+     "id": "D1:10",
+     "speaker": "Rohan",
+     "text": "What about the move itself? Did your cousin help?",
+     "caption": ""
+    },
+    {
+     "id": "D1:11",
+     "speaker": "Maya",
+     "text": "My cousin Rhea helped pack the books, and my neighbour Arun arranged the mini truck. It was not my brother Nikhil; he was out of town at a conference in Pune.",
+     "caption": ""
+    },
+    {
+     "id": "D1:12",
+     "speaker": "Rohan",
+     "text": "I hope the unpacking is nearly done.",
+     "caption": ""
+    },
+    {
+     "id": "D1:13",
+     "speaker": "Maya",
+     "text": "The kitchen is done and the bedroom is mostly done. The study is full of cartons. One box marked papers has cables, a kettle manual and old tax receipts. I found my passport in the box marked winter clothes.",
+     "caption": ""
+    },
+    {
+     "id": "D1:14",
+     "speaker": "Rohan",
+     "text": "Are you going to set up a proper desk in the study?",
+     "caption": ""
+    },
+    {
+     "id": "D1:15",
+     "speaker": "Maya",
+     "text": "Yes, but I am waiting for the carpenter. He measured the wall last Saturday and promised a shelf and desk by the end of the month. He has not confirmed the installation date.",
+     "caption": ""
+    },
+    {
+     "id": "D1:16",
+     "speaker": "Rohan",
+     "text": "Keep one clear corner for calls.",
+     "caption": ""
+    },
+    {
+     "id": "D1:17",
+     "speaker": "Maya",
+     "text": "Exactly. My video calls have been happening beside the washing machine, which is not ideal when the spin cycle starts.",
+     "caption": ""
+    }
+   ]
+  },
+  {
+   "session": 2,
+   "date": "10:00 am on 2 March, 2025",
+   "turns": [
+    {
+     "id": "D2:1",
+     "speaker": "Rohan",
+     "text": "How is the new place after six weeks? Have you got used to the commute?",
+     "caption": ""
+    },
+    {
+     "id": "D2:2",
+     "speaker": "Maya",
+     "text": "The commute is fine on Wednesdays. I take the metro from Banashankari to Jayanagar and then an auto to the office. It takes about forty-five minutes door to door if I leave before eight. Rain can make it closer to an hour.",
+     "caption": ""
+    },
+    {
+     "id": "D2:3",
+     "speaker": "Rohan",
+     "text": "I thought the office was in HSR Layout.",
+     "caption": ""
+    },
+    {
+     "id": "D2:4",
+     "speaker": "Maya",
+     "text": "It used to be in HSR. The company moved the Bengaluru team to Koramangala in February. HSR was the old office, not the current one. A few colleagues still work at an HSR client site, but I do not report there.",
+     "caption": ""
+    },
+    {
+     "id": "D2:5",
+     "speaker": "Rohan",
+     "text": "And the desk?",
+     "caption": ""
+    },
+    {
+     "id": "D2:6",
+     "speaker": "Maya",
+     "text": "Installed last week. The carpenter came on Thursday, not Saturday as he first suggested. The desk is walnut laminate and the shelves are white. He made it 120 centimetres wide although I had asked for 140. I accepted it because the room is narrower than I remembered.",
+     "caption": ""
+    },
+    {
+     "id": "D2:7",
+     "speaker": "Rohan",
+     "text": "Have you started the evening walks?",
+     "caption": ""
+    },
+    {
+     "id": "D2:8",
+     "speaker": "Maya",
+     "text": "Three evenings a week, usually Monday, Thursday and Saturday. I walk with Meera from the next block. She is training for a 5K, but I am not. I just want to get out after work.",
+     "caption": ""
+    },
+    {
+     "id": "D2:9",
+     "speaker": "Rohan",
+     "text": "What happened to your photography class?",
+     "caption": ""
+    },
+    {
+     "id": "D2:10",
+     "speaker": "Maya",
+     "text": "I enrolled in a weekend street-photography course at FrameLab. It runs for eight Saturdays, starting 8 March. I paid yesterday. I had considered a six-week online course, but chose the in-person one.",
+     "caption": ""
+    },
+    {
+     "id": "D2:11",
+     "speaker": "Rohan",
+     "text": "Are you using the old camera?",
+     "caption": ""
+    },
+    {
+     "id": "D2:12",
+     "speaker": "Maya",
+     "text": "No, I sold the DSLR to a colleague in January. I am using a used Fujifilm mirrorless body bought from a shop in Jayanagar. The lens is a 23 millimetre prime. I may add a zoom later, but not this month.",
+     "caption": ""
+    },
+    {
+     "id": "D2:13",
+     "speaker": "Rohan",
+     "text": "How is your mother doing? You said she had a knee appointment.",
+     "caption": ""
+    },
+    {
+     "id": "D2:14",
+     "speaker": "Maya",
+     "text": "She saw Dr Menon on 21 February. The doctor advised physiotherapy and gentle strengthening, not surgery. She has sessions Tuesday and Friday mornings for six weeks. She walks more comfortably but still avoids stairs.",
+     "caption": ""
+    },
+    {
+     "id": "D2:15",
+     "speaker": "Rohan",
+     "text": "Is your father taking her?",
+     "caption": ""
+    },
+    {
+     "id": "D2:16",
+     "speaker": "Maya",
+     "text": "Usually. On Fridays my aunt Latha sometimes goes with them. Latha is my mother's younger sister, not my father's sister.",
+     "caption": ""
+    },
+    {
+     "id": "D2:17",
+     "speaker": "Rohan",
+     "text": "And your sister?",
+     "caption": ""
+    },
+    {
+     "id": "D2:18",
+     "speaker": "Maya",
+     "text": "Ananya is still in Mysuru. She teaches science at a school. She applied for a transfer to Bengaluru in January, but the school network has not announced next year's vacancies. It is not approved yet.",
+     "caption": ""
+    }
+   ]
+  },
+  {
+   "session": 3,
+   "date": "10:00 am on 17 May, 2025",
+   "turns": [
+    {
+     "id": "D3:1",
+     "speaker": "Rohan",
+     "text": "Did you finish the photography course?",
+     "caption": ""
+    },
+    {
+     "id": "D3:2",
+     "speaker": "Maya",
+     "text": "Yes, the last class was on 3 May. I completed all eight sessions and submitted a small series about old shopfronts. The instructor, Devika, selected two pictures for the student display. It is not a professional exhibition.",
+     "caption": ""
+    },
+    {
+     "id": "D3:3",
+     "speaker": "Rohan",
+     "text": "Are the pictures online?",
+     "caption": ""
+    },
+    {
+     "id": "D3:4",
+     "speaker": "Maya",
+     "text": "I posted four on my private account. I have not made a public portfolio. I might create one after editing the rest, but there is no deadline.",
+     "caption": ""
+    },
+    {
+     "id": "D3:5",
+     "speaker": "Rohan",
+     "text": "How is work? You were preparing a customer-retention report.",
+     "caption": ""
+    },
+    {
+     "id": "D3:6",
+     "speaker": "Maya",
+     "text": "That report is finished. I presented it to the product and support leads on 12 May. Customers who received a follow-up within two days were less likely to reopen the same ticket. The pilot group had a 9 percent reduction in repeat tickets over six weeks. That is a pilot result, not a company-wide result.",
+     "caption": ""
+    },
+    {
+     "id": "D3:7",
+     "speaker": "Rohan",
+     "text": "Did your manager like it?",
+     "caption": ""
+    },
+    {
+     "id": "D3:8",
+     "speaker": "Maya",
+     "text": "My manager Kavita liked the analysis and asked me to prepare a second phase. She is the analytics manager. My project partner Imran works in customer operations; he is not my manager.",
+     "caption": ""
+    },
+    {
+     "id": "D3:9",
+     "speaker": "Rohan",
+     "text": "What is the second phase?",
+     "caption": ""
+    },
+    {
+     "id": "D3:10",
+     "speaker": "Maya",
+     "text": "We are testing a clearer handoff between support and billing from June through August. We have not decided whether it becomes permanent. I own the measurement plan, while Imran owns the operational checklist.",
+     "caption": ""
+    },
+    {
+     "id": "D3:11",
+     "speaker": "Rohan",
+     "text": "You were thinking of a data storytelling course, weren't you?",
+     "caption": ""
+    },
+    {
+     "id": "D3:12",
+     "speaker": "Maya",
+     "text": "I registered for the Data Stories workshop, a two-day programme on 14 and 15 June. It is confirmed and paid for. I mentioned a longer certificate course earlier, but I have not enrolled in that.",
+     "caption": ""
+    },
+    {
+     "id": "D3:13",
+     "speaker": "Rohan",
+     "text": "Any news from Ananya's transfer request?",
+     "caption": ""
+    },
+    {
+     "id": "D3:14",
+     "speaker": "Maya",
+     "text": "She had an informal conversation with the principal. There may be a vacancy in July, but she has no written offer. She is still teaching in Mysuru and will finish the current term there.",
+     "caption": ""
+    },
+    {
+     "id": "D3:15",
+     "speaker": "Rohan",
+     "text": "Did your parents visit the flat?",
+     "caption": ""
+    },
+    {
+     "id": "D3:16",
+     "speaker": "Maya",
+     "text": "They came on 10 May. My father liked the balcony and my mother liked the kitchen storage. They stayed for lunch. Mother has completed ten physiotherapy sessions and has four more planned, assuming the schedule stays the same.",
+     "caption": ""
+    },
+    {
+     "id": "D3:17",
+     "speaker": "Rohan",
+     "text": "Is she still seeing Dr Menon?",
+     "caption": ""
+    },
+    {
+     "id": "D3:18",
+     "speaker": "Maya",
+     "text": "The follow-up was on 9 May. Dr Menon said her strength had improved and suggested continuing home exercises. No new medication was prescribed.",
+     "caption": ""
+    },
+    {
+     "id": "D3:19",
+     "speaker": "Rohan",
+     "text": "And the scooter idea?",
+     "caption": ""
+    },
+    {
+     "id": "D3:20",
+     "speaker": "Maya",
+     "text": "Still only an idea. I looked at two models online, but have not test-ridden either. I will wait until after the monsoon before deciding.",
+     "caption": ""
+    }
+   ]
+  },
+  {
+   "session": 4,
+   "date": "10:00 am on 30 August, 2025",
+   "turns": [
+    {
+     "id": "D4:1",
+     "speaker": "Rohan",
+     "text": "I saw your message about the work pilot. Did the second phase finish?",
+     "caption": ""
+    },
+    {
+     "id": "D4:2",
+     "speaker": "Maya",
+     "text": "Yes, the billing handoff test ended on 22 August. The team reduced tickets sent to the wrong queue by 14 percent during the test. Be careful with that number: it covered only two support teams and one billing group.",
+     "caption": ""
+    },
+    {
+     "id": "D4:3",
+     "speaker": "Rohan",
+     "text": "Did the company approve the process?",
+     "caption": ""
+    },
+    {
+     "id": "D4:4",
+     "speaker": "Maya",
+     "text": "Kavita approved a wider trial for September and October, but not a permanent rollout. The wider trial includes four support teams. The permanent decision will be made after the October review.",
+     "caption": ""
+    },
+    {
+     "id": "D4:5",
+     "speaker": "Rohan",
+     "text": "Are you still doing the measurement plan?",
+     "caption": ""
+    },
+    {
+     "id": "D4:6",
+     "speaker": "Maya",
+     "text": "Yes. Imran owns the day-to-day checklist, and I own the dashboard and weekly analysis. Saloni joined in July and helps with data validation. She is not replacing Imran.",
+     "caption": ""
+    },
+    {
+     "id": "D4:7",
+     "speaker": "Rohan",
+     "text": "Have you heard about Ananya?",
+     "caption": ""
+    },
+    {
+     "id": "D4:8",
+     "speaker": "Maya",
+     "text": "She got the Bengaluru transfer. The formal letter came on 18 August, and she starts at Lakeview Public School on 1 October. It is a transfer within the same school network, not a new employer. She is still in Mysuru until the end of September.",
+     "caption": ""
+    },
+    {
+     "id": "D4:9",
+     "speaker": "Rohan",
+     "text": "Will she stay with you?",
+     "caption": ""
+    },
+    {
+     "id": "D4:10",
+     "speaker": "Maya",
+     "text": "For the first month, yes. She will use the study nook as a temporary bedroom. She will contribute 8,000 toward groceries and utilities while she stays here. That is not rent.",
+     "caption": ""
+    },
+    {
+     "id": "D4:11",
+     "speaker": "Rohan",
+     "text": "What about your mother? Is the knee better?",
+     "caption": ""
+    },
+    {
+     "id": "D4:12",
+     "speaker": "Maya",
+     "text": "Much better. She finished the six-week physiotherapy plan in early April, then continued exercises at home. She had one review with Dr Menon in July. She no longer needs scheduled clinic sessions, though she exercises three times a week.",
+     "caption": ""
+    },
+    {
+     "id": "D4:13",
+     "speaker": "Rohan",
+     "text": "Did you finally buy the scooter?",
+     "caption": ""
+    },
+    {
+     "id": "D4:14",
+     "speaker": "Maya",
+     "text": "I bought a used electric scooter on 16 August. It is a grey 2023 Ather 450X, with 8,400 kilometres on the odometer when I bought it. I paid 72,000 after inspection. I first said I might buy a new one, but chose used.",
+     "caption": ""
+    },
+    {
+     "id": "D4:15",
+     "speaker": "Rohan",
+     "text": "Is the battery holding up?",
+     "caption": ""
+    },
+    {
+     "id": "D4:16",
+     "speaker": "Maya",
+     "text": "The inspection report said battery health was 91 percent. I have only had it for two weeks, so I cannot say how it will perform long term. I charge it at home and have not needed a public charger.",
+     "caption": ""
+    },
+    {
+     "id": "D4:17",
+     "speaker": "Rohan",
+     "text": "Are you still walking with Meera?",
+     "caption": ""
+    },
+    {
+     "id": "D4:18",
+     "speaker": "Maya",
+     "text": "Not regularly. Meera started her 5K training group in June and our timings stopped matching. I now walk alone Tuesday and Thursday evenings, usually for twenty-five minutes.",
+     "caption": ""
+    },
+    {
+     "id": "D4:19",
+     "speaker": "Rohan",
+     "text": "Any holiday plans?",
+     "caption": ""
+    },
+    {
+     "id": "D4:20",
+     "speaker": "Maya",
+     "text": "My parents and I are considering Hampi in December. Nothing is booked. My father wants the train, while my mother prefers a car because of the walking between sites. We have not decided transport.",
+     "caption": ""
+    }
+   ]
+  },
+  {
+   "session": 5,
+   "date": "10:00 am on 22 November, 2025",
+   "turns": [
+    {
+     "id": "D5:1",
+     "speaker": "Rohan",
+     "text": "How did Ananya settle into Bengaluru?",
+     "caption": ""
+    },
+    {
+     "id": "D5:2",
+     "speaker": "Maya",
+     "text": "She started at Lakeview Public School on 1 October as planned. She stayed with me for five weeks and moved into a rented studio near JP Nagar on 8 November. She pays 14,500 rent plus 1,000 maintenance. She is no longer staying at my flat.",
+     "caption": ""
+    },
+    {
+     "id": "D5:3",
+     "speaker": "Rohan",
+     "text": "Did she find the studio herself?",
+     "caption": ""
+    },
+    {
+     "id": "D5:4",
+     "speaker": "Maya",
+     "text": "A colleague at the school, Shalini, shared the listing. I helped Ananya inspect it, but Shalini found it. The landlord is Mr D'Souza. The lease is eleven months, ending 30 September 2026.",
+     "caption": ""
+    },
+    {
+     "id": "D5:5",
+     "speaker": "Rohan",
+     "text": "And your Hampi trip?",
+     "caption": ""
+    },
+    {
+     "id": "D5:6",
+     "speaker": "Maya",
+     "text": "We went from 7 to 10 November, not December. My father changed his mind and agreed to take the train to Hospet. We hired a driver there, Ramesh, for local sightseeing. My mother managed the walking with breaks.",
+     "caption": ""
+    },
+    {
+     "id": "D5:7",
+     "speaker": "Rohan",
+     "text": "Where did you stay?",
+     "caption": ""
+    },
+    {
+     "id": "D5:8",
+     "speaker": "Maya",
+     "text": "At Mango Tree Guesthouse near the main bazaar. We had two rooms. The booking was under my father's name, Prakash. I paid the local driver directly, but my father paid for accommodation.",
+     "caption": ""
+    },
+    {
+     "id": "D5:9",
+     "speaker": "Rohan",
+     "text": "Did you see the stone chariot?",
+     "caption": ""
+    },
+    {
+     "id": "D5:10",
+     "speaker": "Maya",
+     "text": "Yes, on the morning of 8 November. We visited the riverside temples on the 9th. We skipped the longer hill walk because it was hot. My mother was comfortable and did not need a walking stick.",
+     "caption": ""
+    },
+    {
+     "id": "D5:11",
+     "speaker": "Rohan",
+     "text": "How is the work trial going?",
+     "caption": ""
+    },
+    {
+     "id": "D5:12",
+     "speaker": "Maya",
+     "text": "The four-team trial ended on 31 October. Wrong-queue transfers fell by 11 percent compared with the baseline month. The 14 percent figure was from the earlier two-team test, so do not mix them up. Kavita approved the process for all Bengaluru support teams starting January 2026.",
+     "caption": ""
+    },
+    {
+     "id": "D5:13",
+     "speaker": "Rohan",
+     "text": "Congratulations. Did your role change?",
+     "caption": ""
+    },
+    {
+     "id": "D5:14",
+     "speaker": "Maya",
+     "text": "Not formally. Kavita said she wants me to lead the reporting work next year, but HR has not changed my title or salary. I am still a senior data analyst. The lead responsibility is a possibility for January, not an approved promotion.",
+     "caption": ""
+    },
+    {
+     "id": "D5:15",
+     "speaker": "Rohan",
+     "text": "Did Saloni stay on the project?",
+     "caption": ""
+    },
+    {
+     "id": "D5:16",
+     "speaker": "Maya",
+     "text": "Yes. Saloni owns data validation and quality checks. Imran moved to a different operations project on 3 November. His handoff checklist is now maintained by Harish, who joined the team in October.",
+     "caption": ""
+    },
+    {
+     "id": "D5:17",
+     "speaker": "Rohan",
+     "text": "And the scooter?",
+     "caption": ""
+    },
+    {
+     "id": "D5:18",
+     "speaker": "Maya",
+     "text": "It is working well. I had the first service on 12 November. The service centre replaced a loose brake lever under the seller's short warranty. The battery estimate is still around 90 percent, but that is the scooter display estimate, not a certified test.",
+     "caption": ""
+    },
+    {
+     "id": "D5:19",
+     "speaker": "Rohan",
+     "text": "Are you still doing the evening walks?",
+     "caption": ""
+    },
+    {
+     "id": "D5:20",
+     "speaker": "Maya",
+     "text": "Usually twice a week. I stopped for ten days during Hampi and a busy reporting deadline, then restarted. I have not joined a gym.",
+     "caption": ""
+    }
+   ]
+  },
+  {
+   "session": 6,
+   "date": "10:00 am on 14 February, 2026",
+   "turns": [
+    {
+     "id": "D6:1",
+     "speaker": "Rohan",
+     "text": "You said the process was going live in January. Did it happen?",
+     "caption": ""
+    },
+    {
+     "id": "D6:2",
+     "speaker": "Maya",
+     "text": "Yes. The support-to-billing handoff process went live across all Bengaluru support teams on 12 January. The first monthly review was on 10 February. Wrong-queue transfers were down 8 percent in January compared with the October baseline, but we need another two months before judging the lasting effect.",
+     "caption": ""
+    },
+    {
+     "id": "D6:3",
+     "speaker": "Rohan",
+     "text": "Is Kavita still your manager?",
+     "caption": ""
+    },
+    {
+     "id": "D6:4",
+     "speaker": "Maya",
+     "text": "Yes, Kavita is still my manager. My title changed on 1 February to Lead Data Analyst, and HR confirmed a 10 percent salary increase effective that date. I now lead the reporting work, but Kavita remains the analytics manager and my direct manager.",
+     "caption": ""
+    },
+    {
+     "id": "D6:5",
+     "speaker": "Rohan",
+     "text": "So the promotion you mentioned in November actually happened.",
+     "caption": ""
+    },
+    {
+     "id": "D6:6",
+     "speaker": "Maya",
+     "text": "Correct. In November it was only a possibility. The formal change came in the HR letter dated 29 January, effective 1 February. Distinguish the discussion from the confirmed change.",
+     "caption": ""
+    },
+    {
+     "id": "D6:7",
+     "speaker": "Rohan",
+     "text": "How is Ananya doing in her studio?",
+     "caption": ""
+    },
+    {
+     "id": "D6:8",
+     "speaker": "Maya",
+     "text": "She likes it, though the water pressure is inconsistent. She is still at Lakeview Public School. She has not moved to another school. Her lease still ends on 30 September 2026, and she has not decided whether to renew.",
+     "caption": ""
+    },
+    {
+     "id": "D6:9",
+     "speaker": "Rohan",
+     "text": "What about your parents?",
+     "caption": ""
+    },
+    {
+     "id": "D6:10",
+     "speaker": "Maya",
+     "text": "They are both doing well. My mother has a review with Dr Menon scheduled for March, but it has not happened yet. She continues her knee exercises. My father has started volunteering at the neighbourhood library on Wednesday mornings. He retired from the electricity board in 2023.",
+     "caption": ""
+    },
+    {
+     "id": "D6:11",
+     "speaker": "Rohan",
+     "text": "I thought he retired in 2022.",
+     "caption": ""
+    },
+    {
+     "id": "D6:12",
+     "speaker": "Maya",
+     "text": "No, 2023 is correct. His retirement date was 30 June 2023. He worked in the electricity board's accounts department. He did not work for the postal department.",
+     "caption": ""
+    },
+    {
+     "id": "D6:13",
+     "speaker": "Rohan",
+     "text": "Have you made a decision about the next course?",
+     "caption": ""
+    },
+    {
+     "id": "D6:14",
+     "speaker": "Maya",
+     "text": "I completed the two-day Data Stories workshop in June 2025. I am now considering a part-time SQL performance course, but I have not enrolled. I asked my company whether it would reimburse the fee, and they have not replied.",
+     "caption": ""
+    },
+    {
+     "id": "D6:15",
+     "speaker": "Rohan",
+     "text": "And the photo project?",
+     "caption": ""
+    },
+    {
+     "id": "D6:16",
+     "speaker": "Maya",
+     "text": "I created a small portfolio website in December. It has twelve photographs, including the two Devika selected for the student display. It is a personal portfolio, not a paid photography business.",
+     "caption": ""
+    },
+    {
+     "id": "D6:17",
+     "speaker": "Rohan",
+     "text": "Are you still using the Fujifilm camera?",
+     "caption": ""
+    },
+    {
+     "id": "D6:18",
+     "speaker": "Maya",
+     "text": "Yes, the same used Fujifilm mirrorless body and 23 millimetre lens. I bought a second-hand 56 millimetre lens in January 2026. I have not bought a zoom lens.",
+     "caption": ""
+    },
+    {
+     "id": "D6:19",
+     "speaker": "Rohan",
+     "text": "Any travel plans this year?",
+     "caption": ""
+    },
+    {
+     "id": "D6:20",
+     "speaker": "Maya",
+     "text": "My parents and I are thinking about a short trip to Coorg in July. Nothing is booked. Ananya may join if her school holiday dates line up, but she has not confirmed.",
+     "caption": ""
+    }
+   ]
+  }
+ ]
+}
