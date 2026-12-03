@@ -1,4 +1,4 @@
-"""Reader R3 tests (no model): a stand-in anthropic module plays scripted replies through the real reader_notes.py."""
+"""Reader R3b tests (R3 tests, the prompt wording test changed for R3b) (no model): a stand-in anthropic module plays scripted replies through the real reader_notes.py."""
 import json, os, sqlite3, subprocess, sys
 import pytest
 
@@ -95,7 +95,7 @@ def test_r3_checks_on_cited_ids(tmp_path):
     assert r[5]["failures"] == ["N9 does not exist"] and r[6]["failures"] == ["D2:3.1 was never shown"]
     assert all(x["cache"] == {"type": "ephemeral"} for x in log)
     sysp = open(tmp_path / "reader_notes.py").read()
-    assert "give_answer" not in sysp and "you may infer" in sysp and "keep looking until a new search finds nothing new" in sysp
+    assert "give_answer" not in sysp and "give your best inference" in sysp and "open with it, not with" in sysp and "say so first" in sysp and "keep looking until a new search finds nothing new" in sysp
 
 
 def test_r3_future_ids_and_lines_fail(tmp_path):
@@ -309,3 +309,19 @@ def test_review_prompt_keeps_not_known_and_labelled_inference():
     assert 'If nothing in the memory or the conversation bears on the question, answer "Not known."' in src
     assert "say plainly that it is an inference" in src and "Do not answer from what is usual alone" in src
     assert "Saying \"no\" needs support too" in src
+
+
+def test_r3b_prompt_premise_before_inference_and_bounds():
+    """R3b review: the premise rule comes before the inference rule, inference is not limited to "likely" questions,
+    common knowledge is about the world only, an inference may not fix a wrong premise, and a plan is given before "nothing shows"."""
+    src = open(os.path.join(KIT, "reader_notes.py")).read()
+    start = src.index('SYSTEM = """'); p = src[start:src.index('{memory}"""', start)]
+    i_prem, i_inf = p.index("If the question rests on something wrong"), p.index("give your best inference")
+    assert i_prem < i_inf
+    assert "When the notes and lines do not say it outright but point one way, give your best inference" in p
+    assert "Common knowledge about the world, not about these people" in p and "say so when you use it" in p
+    assert "Never use an inference to make a wrong premise right" in p
+    assert "say so first and cite the lines that show it" in p and "something never said" not in p
+    assert "give the plan first, then say that nothing shows it happened" in p and "Do not give a plan as done" in p
+    assert "explain" not in p.split("give your best inference")[1].split("The memory")[0]
+    assert 'bears on the question, answer "Not known."' in p and "with nothing cited" in p
