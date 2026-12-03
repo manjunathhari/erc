@@ -5,6 +5,7 @@ person (see engram_notes). No first reader, no fixed list of kinds, no vocabular
 With <replay.json> (a saved out.json), no model is called: the saved replies are used in order."""
 import json, os, sys, collections, traceback
 repo, convf, out = sys.argv[1:4]
+STORE_DB = os.path.splitext(os.path.abspath(out))[0] + ".sqlite"    # step R2s: the store is kept, beside out.json, for the reader
 replay = json.load(open(sys.argv[4])) if len(sys.argv) > 4 else None
 sys.path.insert(0, repo); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 os.chdir(repo)
@@ -39,6 +40,8 @@ RULES = """- A note is one fact, in plain words, written as true now ("Lives in 
 - A date in a note keeps its year ("until 14 March 2028"); when a line gives a new end date or year for a noted thing, replace the note.
 - Do not note what a person used to have or do, or does not have or do. A retirement is a note: "Retired from the railways in 2019".
 - Before you add, read the person's notes. If one is about the same thing (home, rent, job title, manager, workplace, a vehicle, a camera, a hobby or routine), replace it. Do not add a second. If a change makes several notes out of date, replace or end each one.
+- When a line shows that something a note rests on has finished, end or replace each note that no longer holds because of it, even when the line does not name that note. A note that does not rest only on that thing stays open.
+- When a line puts right a wrong idea and says what is, note what is, if it may be noted under the rules above. Use "correct" only for a note that was never true; when something has stopped being true, replace or end the note.
 - "person": the person the fact is about. If they are in "People", use that exact form. A relative the speaker calls by a family word ("my father", "Dad", "your mum") is "<speaker>'s <relation>", with the plain word father, mother, sister, brother, wife, husband, son, daughter, aunt, uncle or cousin ("Asha's father", never "Asha's dad"). Keep that form for every later fact about them, even when later lines use only their name, and add the name once as a note written exactly "Named <name>" ("Named Suresh"). Use a name as the person only for someone who is not the speaker's relative. A thing, pet, team, place or company is not a person: a fact about a speaker's car is about the speaker.
 - "line": the one line that states it (not a question). "quote": words copied exactly from that line that show it, as short as possible.
 - When a line calls the person only he, she or they, that is fine: a line just before it (in the same turn or the turn before) must name them, by name or family word. If no line nearby names them, the note is refused."""
@@ -85,20 +88,20 @@ Return one JSON object only:
  "correct": [{{"id": "N..", "note": "...", "link": {{"relation": "...", "to": "...", "to_kind": "..."}}, "line": "...", "quote": "...", "why": "..."}}],
  "same_person": [{{"a": "...", "b": "...", "line": "...", "why": "..."}}]}}"""
 
-memory = EN.Notes(speakers=conv["speakers"])
+if os.path.exists(STORE_DB): sys.exit(f"{STORE_DB} exists: a store is never overwritten")
+memory = EN.Notes(path=STORE_DB, speakers=conv["speakers"])
 chats = []
 for ch in conv["chats"]:
     lines = []
     for t in ch["turns"]:
-        for k, s in enumerate(split_sentences(t["text"]), 1):
-            lid = f"{t['id']}.{k}"
-            memory.add_line(lid, t["id"], t["speaker"], s, ch["date"]); lines.append(lid)
+        lines += memory.add_turn(t["id"], t["speaker"], split_sentences(t["text"]), ch["date"])
     chats.append((ch, lines))
 
 decisions = []
 
 
 def save(failed=None, extra=None):
+    memory.db.commit()                                       # step R2s: the store on disk matches out.json at every save
     body = dict(usage=dict(usage, stop=dict(usage["stop"])), replies={MODEL: dict(replies)}, decisions=decisions, reviews=reviews)
     if failed: body.update(failed=failed, **(extra or {}))
     json.dump(body, open(out, "w"), indent=1, ensure_ascii=False, default=str)

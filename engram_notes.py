@@ -49,11 +49,35 @@ CREATE TABLE IF NOT EXISTS notes (id TEXT PRIMARY KEY, person TEXT NOT NULL, tex
 CREATE TABLE IF NOT EXISTS note_events (n INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL, note TEXT, other TEXT,
                                         line TEXT, said_on TEXT, quote TEXT NOT NULL DEFAULT '', why TEXT NOT NULL DEFAULT '',
                                         decided_by TEXT NOT NULL, recorded_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS turns (pos INTEGER PRIMARY KEY, id TEXT UNIQUE NOT NULL, chat TEXT NOT NULL, said_on TEXT NOT NULL,
+                                  speaker TEXT NOT NULL, body TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS said_lines (id TEXT PRIMARY KEY, turn TEXT NOT NULL, k INTEGER NOT NULL, text TEXT NOT NULL);
+CREATE VIRTUAL TABLE IF NOT EXISTS turns_fts USING fts5(body, tokenize='porter unicode61');
+CREATE TRIGGER IF NOT EXISTS turns_indexed AFTER INSERT ON turns BEGIN
+    INSERT INTO turns_fts(rowid, body) VALUES (new.pos, new.speaker || ': ' || new.body); END;
+CREATE TRIGGER IF NOT EXISTS turns_never_changed BEFORE UPDATE ON turns BEGIN SELECT RAISE(ABORT, 'turns are never changed'); END;
+CREATE TRIGGER IF NOT EXISTS turns_never_removed BEFORE DELETE ON turns BEGIN SELECT RAISE(ABORT, 'turns are never removed'); END;
+CREATE TRIGGER IF NOT EXISTS lines_never_changed BEFORE UPDATE ON said_lines BEGIN SELECT RAISE(ABORT, 'lines are never changed'); END;
+CREATE TRIGGER IF NOT EXISTS lines_never_removed BEFORE DELETE ON said_lines BEGIN SELECT RAISE(ABORT, 'lines are never removed'); END;
 CREATE TRIGGER IF NOT EXISTS notes_never_changed BEFORE UPDATE ON notes BEGIN SELECT RAISE(ABORT, 'notes are never changed'); END;
 CREATE TRIGGER IF NOT EXISTS notes_never_removed BEFORE DELETE ON notes BEGIN SELECT RAISE(ABORT, 'notes are never removed'); END;
 CREATE TRIGGER IF NOT EXISTS events_never_changed BEFORE UPDATE ON note_events BEGIN SELECT RAISE(ABORT, 'events are never changed'); END;
 CREATE TRIGGER IF NOT EXISTS events_never_removed BEFORE DELETE ON note_events BEGIN SELECT RAISE(ABORT, 'events are never removed'); END;
 """
+
+
+def load_turns(db):
+    """Step R2s: the saved conversation from a store, in order: [(pos, turn id, chat, said_on, speaker, [(line id, text), ...])]."""
+    rows = db.execute("SELECT pos, id, chat, said_on, speaker FROM turns ORDER BY pos").fetchall()
+    by = {}
+    for lid, turn, k, text in db.execute("SELECT id, turn, k, text FROM said_lines ORDER BY turn, k"):
+        by.setdefault(turn, []).append((lid, text))
+    return [(p, t, c, d, sp, by.get(t, [])) for p, t, c, d, sp in rows]
+
+
+def search_turns(db, query):
+    """Turn positions matching an FTS5 query, best first (bm25). sqlite3.Error is left to the caller."""
+    return [r[0] for r in db.execute("SELECT rowid FROM turns_fts WHERE turns_fts MATCH ? ORDER BY bm25(turns_fts)", (query,))]
 
 
 class Refused(Exception):
@@ -99,6 +123,18 @@ CREATE TRIGGER IF NOT EXISTS links_never_removed BEFORE DELETE ON links BEGIN SE
         self.turns: list[str] = []
 
     # ---- the conversation's lines
+    def add_turn(self, turn, speaker, sentences, said_on):
+        """Step R2s: a turn and its lines are kept in the store, never changed or removed, with a search index (FTS5)."""
+        chat = turn.split(":")[0]
+        self.db.execute("INSERT INTO turns(id, chat, said_on, speaker, body) VALUES (?,?,?,?,?)", (turn, chat, said_on, speaker, " ".join(sentences)))
+        ids = []
+        for k, text in enumerate(sentences, 1):
+            lid = f"{turn}.{k}"
+            self.db.execute("INSERT INTO said_lines(id, turn, k, text) VALUES (?,?,?,?)", (lid, turn, k, text))
+            self.add_line(lid, turn, speaker, text, said_on); ids.append(lid)
+        self.db.commit()
+        return ids
+
     def add_line(self, line_id, turn, speaker, text, said_on):
         self.lines[line_id] = Line(line_id, turn, speaker, text, said_on)
         self.order.append(line_id)

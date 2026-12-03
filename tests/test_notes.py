@@ -108,6 +108,17 @@ def test_harness_replay_with_a_mock(tmp_path):
     json.dump(bad, open(tmp_path / "bad.json", "w"))
     r3 = subprocess.run([sys.executable, "-E", "-P", str(tmp_path / "writer_notes.py"), repo, conv, str(tmp_path / "o3.json"), str(tmp_path / "bad.json")], capture_output=True, text=True)
     assert r3.returncode != 0 and "replay prompt differs" in r3.stderr
+    # step R2s: the writer keeps the conversation's turns, lines and search index in its store, beside out.json; append-only
+    db = sqlite3.connect(tmp_path / "o.sqlite")
+    nturns = sum(len(c["turns"]) for c in json.load(open(conv))["chats"])
+    assert db.execute("SELECT count(*) FROM turns").fetchone()[0] == nturns
+    assert db.execute("SELECT count(*) FROM said_lines").fetchone()[0] >= nturns
+    assert db.execute("SELECT count(*) FROM turns_fts WHERE turns_fts MATCH '\"banashankari\"'").fetchone()[0] >= 1
+    for sql in ("UPDATE turns SET body='x'", "DELETE FROM turns", "UPDATE said_lines SET text='x'", "DELETE FROM said_lines"):
+        try: db.execute(sql); assert False, sql
+        except sqlite3.DatabaseError as e: assert "never" in str(e)
+    r4 = subprocess.run([sys.executable, "-E", "-P", str(tmp_path / "writer_notes.py"), repo, conv, str(out)], capture_output=True, text=True)
+    assert r4.returncode != 0 and "never overwritten" in r4.stderr                              # a store is never overwritten
 
 
 def test_the_speaker_on_a_line_about_no_one_else():
